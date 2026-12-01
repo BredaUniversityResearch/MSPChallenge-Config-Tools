@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;

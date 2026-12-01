@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 use JsonSchema\Validator;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Validates a decoded (objects, not assoc arrays) session config against SessionConfigJSONSchema.json. The schema
@@ -17,10 +16,15 @@ final class SessionConfigValidator
 {
     private ?\stdClass $schema = null;
 
-    public function __construct(
-        #[Autowire('%kernel.project_dir%/src/Domain/SessionConfigJSONSchema.json')]
-        private readonly string $schemaPath
-    ) {
+    private readonly string $schemaPath;
+
+    /**
+     * @param ?string $schemaPath the schema to validate against (default: resources/SessionConfigJSONSchema.json of
+     *        the tools)
+     */
+    public function __construct(?string $schemaPath = null)
+    {
+        $this->schemaPath = $schemaPath ?? dirname(__DIR__) . '/resources/SessionConfigJSONSchema.json';
     }
 
     /**

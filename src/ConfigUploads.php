@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * Uploading a config together with the parents it needs, in as many steps as it takes.

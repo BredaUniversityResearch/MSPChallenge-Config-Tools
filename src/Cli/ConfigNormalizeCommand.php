@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
-use App\Domain\Config\Merge\ConfigNormalizationAudit;
-use App\Domain\Config\Merge\ConfigNormalizer;
-use App\Domain\Config\Merge\NormalizationAuditException;
+use MspChallenge\ConfigTools\Merge\ConfigNormalizationAudit;
+use MspChallenge\ConfigTools\Merge\ConfigNormalizer;
+use MspChallenge\ConfigTools\Merge\NormalizationAuditException;
 use Symfony\Component\Console\Attribute\AsCommand;
 
 #[AsCommand(

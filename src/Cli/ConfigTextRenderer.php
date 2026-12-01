@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
 use Symfony\Component\Console\Style\SymfonyStyle;
 

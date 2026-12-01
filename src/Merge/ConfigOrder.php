@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
  * The order of the keys in a config, so that the same config always looks the same, whatever it was made from. Used for

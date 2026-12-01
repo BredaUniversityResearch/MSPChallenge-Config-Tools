@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
-use App\Domain\Config\Split\ConfigSplitter;
-use App\Domain\Config\Split\ConfigValues;
-use App\Domain\Config\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
 
 /**
  * Removes everything from a config that the generic config already provides, so only the region specific

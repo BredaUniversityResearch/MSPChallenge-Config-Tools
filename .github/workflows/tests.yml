@@ -1,0 +1,32 @@
+# The PHPUnit tests of the config tools: on every push to main and on every pull request.
+# The tests download the six original configs once (see tests/tests.md) and need the network for that.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.composer/cache
+            var/test-fixtures
+          key: tests-${{ hashFiles('composer.lock', 'composer.json', 'tests/ConfigFixtures.php') }}
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: php bin/build-config-tools --check
+      - run: vendor/bin/phpunit

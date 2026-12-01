@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\JsonSyntax;
+use MspChallenge\ConfigTools\JsonSyntax;
 
 class JsonSyntaxTest extends ConfigTestCase
 {

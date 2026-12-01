@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Split;
+namespace MspChallenge\ConfigTools\Split;
 
 final readonly class SplitResult
 {

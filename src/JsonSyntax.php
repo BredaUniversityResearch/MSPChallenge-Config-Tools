@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * Finds the first syntax error in a piece of JSON, with its place. json_decode() only says "Syntax error".

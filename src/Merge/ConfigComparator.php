@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
-use App\Domain\Config\Split\ConfigSplitter;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
  * Compares two complete configs. Ignores object key order and 5 versus 5.0. Compares the additive lists

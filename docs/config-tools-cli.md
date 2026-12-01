@@ -1,8 +1,8 @@
 # Config tools: command line reference
 
 The config tools turn configs with parents into final configs, check them, and keep them small. They exist as the
-`app:config:*` commands of the server (`php bin/console app:config:...`) and on their own, without the server
-(`php bin/config-tools app:config:...`). The commands, options and output are the same.
+`app:config:*` commands of the MSP Challenge server (`php bin/console app:config:...`, from this package) and on their
+own, without the server (`php bin/config-tools app:config:...`). The commands, options and output are the same.
 
 This page is for programs and people that use the tools, such as the config editor and the CI of a repository with
 configs. How configs work (parents, merging, what becomes generic) is described in *Config simplification:
@@ -16,8 +16,7 @@ php bin/console <command> [arguments] [options]       # in the server
 ```
 
 - **PHP 8.4 or later** is needed. `bin/config-tools` says so and exits with 1 on an older PHP.
-- `config-tools` has no kernel, no database and no container. It needs the code of `src/Domain/Config` and the
-  commands, and `symfony/console`, `symfony/filesystem`, `symfony/finder` and `justinrainbow/json-schema`.
+- `config-tools` has no kernel, no database and no container. It needs the code of this package (`src`) and `symfony/console`, `symfony/filesystem`, `symfony/finder` and `justinrainbow/json-schema`.
 - `verify` runs `git` (unless `--original-dir` is used).
 - **The config root** is the folder with the configs, `--dir`. In `config-tools` it defaults to the folder the tool is
   started in. In the server it defaults to `ServerManager/configfiles`. Configs and generic configs (parents) can be

@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\Merge\ConfigFileStripper;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Merge\StripPlan;
-use App\Domain\Config\SessionConfigValidator;
-use App\Domain\Config\Split\ConfigSplitter;
-use App\Domain\Config\Split\ConfigValues;
-use App\Domain\Config\Split\GenericNameRegistry;
-use App\Domain\Config\Split\SplitResult;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Merge\ConfigFileStripper;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\StripPlan;
+use MspChallenge\ConfigTools\SessionConfigValidator;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Split\SplitResult;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;

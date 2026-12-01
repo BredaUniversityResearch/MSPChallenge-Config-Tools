@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigLoader;
-use App\Domain\Config\ConfigParentException;
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\InvalidSessionConfigException;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\SessionConfigValidator;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigLoader;
+use MspChallenge\ConfigTools\ConfigParentException;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\InvalidSessionConfigException;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\SessionConfigValidator;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -24,7 +24,7 @@ class ConfigLoaderTest extends ConfigCommandTestCase
         // the folder parameter of the application ends with a slash
         return new ConfigLoader(
             $this->dir . '/',
-            new SessionConfigValidator(self::projectDir() . '/src/Domain/SessionConfigJSONSchema.json'),
+            new SessionConfigValidator(),
             $cache
         );
     }

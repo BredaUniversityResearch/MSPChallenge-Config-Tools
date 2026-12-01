@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\PendingConfigUploads;
+use MspChallenge\ConfigTools\PendingConfigUploads;
 
 class PendingConfigUploadsTest extends ConfigCommandTestCase
 {

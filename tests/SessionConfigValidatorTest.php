@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\InvalidSessionConfigException;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\SessionConfigValidator;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\InvalidSessionConfigException;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\SessionConfigValidator;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
- * The schema in src/Domain/SessionConfigJSONSchema.json, and the rules the validator adds to it. The schema describes
+ * The schema in resources/SessionConfigJSONSchema.json, and the rules the validator adds to it. The schema describes
  * the final config: CEL, SEL and MEL in datamodel.simulation_settings.
  */
 class SessionConfigValidatorTest extends ConfigTestCase
@@ -17,7 +17,7 @@ class SessionConfigValidatorTest extends ConfigTestCase
 
     private static function validator(): SessionConfigValidator
     {
-        return new SessionConfigValidator(self::projectDir() . '/src/Domain/SessionConfigJSONSchema.json');
+        return new SessionConfigValidator();
     }
 
     /**

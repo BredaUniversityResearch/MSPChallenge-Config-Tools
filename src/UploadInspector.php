@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * Looks at the files of an upload: a config, and the generic configs (its parents) that come with it.

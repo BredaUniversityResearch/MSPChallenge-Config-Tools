@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Command\ConfigReport;
-use App\Domain\Config\ConfigParentException;
-use App\Domain\Config\InvalidSessionConfigException;
-use App\Domain\Config\Merge\NormalizationAuditException;
+use MspChallenge\ConfigTools\Cli\ConfigReport;
+use MspChallenge\ConfigTools\ConfigParentException;
+use MspChallenge\ConfigTools\InvalidSessionConfigException;
+use MspChallenge\ConfigTools\Merge\NormalizationAuditException;
 use PHPUnit\Framework\TestCase;
 
 /**

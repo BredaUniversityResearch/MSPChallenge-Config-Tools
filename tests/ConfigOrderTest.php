@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\ConfigNormalizer;
-use App\Domain\Config\Merge\ConfigOrder;
+use MspChallenge\ConfigTools\Merge\ConfigNormalizer;
+use MspChallenge\ConfigTools\Merge\ConfigOrder;
 
 /**
  * The order of the keys of a final config and of a normalized config: alphabetical, with the layers as the one

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * Finds the file of a parent by its name, anywhere in the tree below a config root.

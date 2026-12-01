@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\Merge\ConfigFileStripper;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Merge\StripPlan;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\Merge\ConfigFileStripper;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\StripPlan;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 class ConfigFileStripperTest extends ConfigCommandTestCase
 {

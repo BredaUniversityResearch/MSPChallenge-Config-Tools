@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Split\ConfigSplitter;
-use App\Domain\Config\Split\ConfigValues;
-use App\Domain\Config\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
 
 class ConfigSplitterTest extends ConfigTestCase
 {

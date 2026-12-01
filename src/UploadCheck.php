@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * The outcome of checking an uploaded config: what is wrong with it, or what to store.

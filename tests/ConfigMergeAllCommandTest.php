@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
 /**
  * app:config:merge-all: the final config of every config below a folder, written to another folder. For an editor or a

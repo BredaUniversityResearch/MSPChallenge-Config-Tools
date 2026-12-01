@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigExcludes;
+use MspChallenge\ConfigTools\ConfigExcludes;
 use PHPUnit\Framework\TestCase;
 
 /**

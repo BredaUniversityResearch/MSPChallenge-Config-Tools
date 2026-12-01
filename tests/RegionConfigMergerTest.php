@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 class RegionConfigMergerTest extends ConfigTestCase
 {

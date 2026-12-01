@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
-use App\Domain\Config\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 

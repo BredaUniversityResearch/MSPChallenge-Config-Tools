@@ -1,49 +1,37 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\ConfigComparator;
-use App\Domain\Config\Merge\ConfigNormalizer;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Merge\RegionConfigStripper;
-use App\Domain\Config\Split\ConfigSplitter;
-use App\Domain\Config\Split\ConfigValues;
-use App\Domain\Config\Split\GenericNameRegistry;
-use App\Domain\Config\Split\SplitResult;
-use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use MspChallenge\ConfigTools\Merge\ConfigComparator;
+use MspChallenge\ConfigTools\Merge\ConfigNormalizer;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\RegionConfigStripper;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Split\SplitResult;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Base class for the config split / merge / strip tests.
  *
- * The services under test are plain classes without dependencies, so they are created directly: unused
- * private services are removed from the container, which would make them unavailable to a test.
- * The kernel is only booted to find the project directory (and by the command tests).
+ * The services under test are plain classes without dependencies, so they are created directly.
  *
- * The complete configs the tests work on come from ConfigFixtures (the originals at a fixed git revision),
- * never from ServerManager/configfiles: that folder holds the stripped configs once they are applied.
+ * The complete configs the tests work on come from ConfigFixtures (the originals at a fixed git revision of the
+ * MSP Challenge server), never from a ServerManager/configfiles of today: that folder holds the stripped configs.
  */
-abstract class ConfigTestCase extends KernelTestCase
+abstract class ConfigTestCase extends TestCase
 {
     /** Up to this size two strings are compared as they are, so a difference shows. */
     private const int READABLE_SIZE = 4000;
 
-    private static ?string $projectDir = null;
     /** @var array{0: SplitResult, 1: GenericNameRegistry}|null */
     private static ?array $realSplit = null;
 
+    /** The root of this repository. */
     protected static function projectDir(): string
     {
-        if (self::$projectDir === null) {
-            self::bootKernel();
-            self::$projectDir = self::$kernel->getProjectDir();
-            self::ensureKernelShutdown();
-        }
-        return self::$projectDir;
-    }
-
-    protected static function configDir(): string
-    {
-        return self::projectDir() . '/ServerManager/configfiles';
+        return dirname(__DIR__);
     }
 
     /**

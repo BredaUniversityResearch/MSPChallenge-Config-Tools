@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Command\ConfigSplitCommand;
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\SessionConfigValidator;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Cli\ConfigSplitCommand;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\SessionConfigValidator;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 

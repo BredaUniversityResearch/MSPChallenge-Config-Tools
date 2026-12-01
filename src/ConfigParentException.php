@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * The parent of a config cannot be used: it does not exist, it is not a generic config, the parents loop, or the name

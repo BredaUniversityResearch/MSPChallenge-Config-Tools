@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
-use App\Domain\Config\Split\ConfigSplitter;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
  * Creates the final (effective) config of a region config by merging it with the generic config.

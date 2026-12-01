@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParentException;
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\Merge\ConfigFileStripper;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Merge\StripPlan;
-use App\Domain\Config\SessionConfigValidator;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParentException;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Merge\ConfigFileStripper;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\StripPlan;
+use MspChallenge\ConfigTools\SessionConfigValidator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;

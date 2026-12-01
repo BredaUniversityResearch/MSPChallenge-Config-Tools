@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * What is left out when a config folder is read: folders and files that are not part of it (old configs, copies,

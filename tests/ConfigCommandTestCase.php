@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParents;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Cli\ConfigToolsApplication;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Filesystem\Path;
@@ -12,7 +12,7 @@ use Symfony\Component\Finder\Finder;
 
 /**
  * Base class for the tests of the app:config:* commands. They run on temporary directories that hold a copy of
- * the original configs; ServerManager/configfiles itself is never touched.
+ * the original configs.
  */
 abstract class ConfigCommandTestCase extends ConfigTestCase
 {
@@ -151,8 +151,7 @@ abstract class ConfigCommandTestCase extends ConfigTestCase
      */
     protected function execute(string $command, array $input = []): CommandTester
     {
-        self::bootKernel();
-        $tester = new CommandTester(new Application(self::$kernel)->find($command));
+        $tester = new CommandTester(new ConfigToolsApplication($this->dir)->find($command));
         $tester->execute($input + ['--dir' => $this->dir, '--format' => $this->defaultFormat], ['decorated' => false]);
         return $tester;
     }

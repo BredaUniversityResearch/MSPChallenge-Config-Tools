@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * What is known about a set of uploaded files: is it complete (the config and every parent it needs), what is

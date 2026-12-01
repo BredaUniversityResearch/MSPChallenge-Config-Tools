@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -216,10 +216,10 @@ class ConfigStripCommandTest extends ConfigCommandTestCase
         foreach (['ship_types', 'output_configuration', 'maintenance_destinations'] as $key) {
             unset($older->datamodel->simulation_settings->SEL->{$key});
         }
-        new \App\Domain\Config\ConfigDirectory($this->dir)->write($this->dir . '/generic.json', $older);
+        new \MspChallenge\ConfigTools\ConfigDirectory($this->dir)->write($this->dir . '/generic.json', $older);
         $this->strip(['--apply' => true]);
         $sizeWithOlder = array_map('strlen', $this->snapshot());
-        new \App\Domain\Config\ConfigDirectory($this->dir)->write($this->dir . '/generic.json', $this->generic);
+        new \MspChallenge\ConfigTools\ConfigDirectory($this->dir)->write($this->dir . '/generic.json', $this->generic);
 
         $tester = $this->strip(['--apply' => true]);
 

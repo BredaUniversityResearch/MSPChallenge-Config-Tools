@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -21,7 +21,7 @@ class ConfigFixturesTest extends ConfigCommandTestCase
     public function testTheOriginalsAreCompleteConfigsNotStrippedOnes(): void
     {
         foreach (self::realConfigs() as $id => $config) {
-            $this->assertFalse(\App\Domain\Config\Merge\RegionConfigMerger::isRegionFormat($config), $id);
+            $this->assertFalse(\MspChallenge\ConfigTools\Merge\RegionConfigMerger::isRegionFormat($config), $id);
             $this->assertNotNull($config->datamodel->CEL ?? null, "$id still has its top-level CEL");
         }
     }

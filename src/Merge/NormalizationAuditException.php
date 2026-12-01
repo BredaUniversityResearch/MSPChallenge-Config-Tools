@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
 /**
  * Normalizing a config changed something that is not one of the documented changes (see ConfigNormalizationAudit).

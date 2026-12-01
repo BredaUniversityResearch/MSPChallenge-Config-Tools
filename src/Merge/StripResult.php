@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
 final readonly class StripResult
 {

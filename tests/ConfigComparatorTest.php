@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 
 class ConfigComparatorTest extends ConfigTestCase
 {
@@ -73,7 +73,7 @@ class ConfigComparatorTest extends ConfigTestCase
             $actual->datamodel->meta[0]->layer_info_properties
         );
         $actual->datamodel->restrictions = ConfigFactory::restrictions(array_reverse(
-            \App\Domain\Config\Merge\LayerReferences::flattenRestrictions($actual->datamodel->restrictions)
+            \MspChallenge\ConfigTools\Merge\LayerReferences::flattenRestrictions($actual->datamodel->restrictions)
         ));
 
         $this->assertSame([], $this->differences(self::config(), $actual));

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigLoader;
-use App\Domain\Config\SessionConfigValidator;
-use App\Domain\Config\UploadInspection;
+use MspChallenge\ConfigTools\ConfigLoader;
+use MspChallenge\ConfigTools\SessionConfigValidator;
+use MspChallenge\ConfigTools\UploadInspection;
 
 /**
  * Looking at the files of an upload: the config, the parents that came with it, and what is still missing.
@@ -21,7 +21,7 @@ class UploadInspectorTest extends ConfigCommandTestCase
         // the server has the generic configs that are in $this->dir
         $loader = new ConfigLoader(
             $this->dir . '/',
-            new SessionConfigValidator(self::projectDir() . '/src/Domain/SessionConfigJSONSchema.json')
+            new SessionConfigValidator()
         );
         return $loader->inspectUpload($files);
     }

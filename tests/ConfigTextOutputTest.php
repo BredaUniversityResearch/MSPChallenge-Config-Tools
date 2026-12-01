@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Command\ConfigTextRenderer;
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParents;
+use MspChallenge\ConfigTools\Cli\ConfigTextRenderer;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParents;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Style\SymfonyStyle;

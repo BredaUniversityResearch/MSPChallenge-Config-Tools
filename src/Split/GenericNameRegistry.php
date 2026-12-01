@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Split;
+namespace MspChallenge\ConfigTools\Split;
 
 /**
  * Maps region specific layer names (e.g. "NS_Countries", "BS_Countries") to a shared

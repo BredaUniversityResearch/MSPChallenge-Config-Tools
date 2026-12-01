@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigDirectory;
 use Symfony\Component\Filesystem\Filesystem;
 
 class ConfigDirectoryTest extends ConfigCommandTestCase
@@ -212,7 +212,7 @@ class ConfigDirectoryTest extends ConfigCommandTestCase
         try {
             $directory->locateParent('generic_NS');
             $this->fail('which file is meant can not be told');
-        } catch (\App\Domain\Config\ConfigParentException $e) {
+        } catch (\MspChallenge\ConfigTools\ConfigParentException $e) {
             $this->assertStringContainsString('The parent "generic_NS" is ambiguous', $e->getMessage());
             $this->assertStringContainsString(
                 'NS/generic_NS.json and SEA/other/generic_NS.json have that name',

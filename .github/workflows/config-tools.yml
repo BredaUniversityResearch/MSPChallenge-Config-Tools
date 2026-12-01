@@ -1,4 +1,4 @@
-# Builds the config tools without the server (config-tools.phar, and executables with PHP in them) and releases them.
+# Builds the config tools (config-tools.phar, and executables with PHP in them) and releases them.
 # The same build script runs here and on a developer machine: bin/build-config-tools (see docs/building-config-tools.md).
 #
 #   - on a pull request that touches the config tools: checks them and builds them (nothing is released)
@@ -13,11 +13,10 @@ on:
     paths:
       - 'bin/config-tools'
       - 'bin/build-config-tools'
-      - 'build/config-tools/**'
-      - 'src/Command/Config*.php'
-      - 'src/ConfigTools/**'
-      - 'src/Domain/Config/**'
-      - 'src/Domain/SessionConfigJSONSchema.json'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'src/**'
+      - 'resources/**'
       - '.github/workflows/config-tools.yml'
   workflow_dispatch:
 
@@ -198,9 +197,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#config-tools-v}"
-          # a release of the tools is never the "Latest" release of the repository (the server has its own releases, and
-          # /releases/latest would give the tools to everything that wants the server); 6.1.0-rc1 is a pre-release
-          flags=(--latest=false)
+          # 6.1.0-rc1 is a pre-release
+          flags=()
           if [[ "$version" == *-* ]]; then
             flags+=(--prerelease)
           fi

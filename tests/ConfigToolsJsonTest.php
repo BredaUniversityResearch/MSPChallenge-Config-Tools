@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\Cli\ConfigToolsApplication;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -200,7 +200,7 @@ class ConfigToolsJsonTest extends ConfigCommandTestCase
     {
         $this->splitTheOriginals();
         unlink($this->dir . '/generic.json');
-        $tester = new CommandTester(new Application(self::$kernel)->find('app:config:merge'));
+        $tester = new CommandTester(new ConfigToolsApplication($this->dir)->find('app:config:merge'));
 
         $tester->execute(
             ['file' => $this->dir . '/' . self::NORTH_SEA . '.json', '--dir' => $this->dir],

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigDirectory;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**

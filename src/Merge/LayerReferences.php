@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
 /**
  * Knows where a SEL object refers to layers, so references can be translated between region specific

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigExcludes;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigExcludes;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\StripResult;
-use App\Domain\Config\Split\ConfigValues;
-use App\Domain\Config\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Merge\StripResult;
+use MspChallenge\ConfigTools\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
 
 class RegionConfigStripperTest extends ConfigTestCase
 {
@@ -149,7 +149,7 @@ class RegionConfigStripperTest extends ConfigTestCase
             ['layer_tooltip' => 'mine']
         );
         $config->datamodel->restrictions = ConfigFactory::restrictions(array_merge(
-            \App\Domain\Config\Merge\LayerReferences::flattenRestrictions($config->datamodel->restrictions),
+            \MspChallenge\ConfigTools\Merge\LayerReferences::flattenRestrictions($config->datamodel->restrictions),
             [ConfigFactory::restriction('MY_CUSTOM_LAYER', 'A_Ports', 'custom')]
         ));
 

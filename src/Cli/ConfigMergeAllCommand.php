@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;

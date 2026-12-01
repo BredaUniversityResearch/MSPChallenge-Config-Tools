@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
 use Symfony\Component\Filesystem\Filesystem;
 

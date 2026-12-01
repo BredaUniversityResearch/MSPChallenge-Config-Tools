@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigLoader;
-use App\Domain\Config\ConfigUploads;
-use App\Domain\Config\PendingConfigUploads;
-use App\Domain\Config\SessionConfigValidator;
-use App\Domain\Config\UploadProgress;
+use MspChallenge\ConfigTools\ConfigLoader;
+use MspChallenge\ConfigTools\ConfigUploads;
+use MspChallenge\ConfigTools\PendingConfigUploads;
+use MspChallenge\ConfigTools\SessionConfigValidator;
+use MspChallenge\ConfigTools\UploadProgress;
 
 /**
  * Uploading a config together with its parents, in as many steps as it takes: what is kept, what is asked for, and
@@ -29,7 +29,7 @@ class ConfigUploadsTest extends ConfigCommandTestCase
         return new ConfigUploads(
             new ConfigLoader(
                 $this->dir . '/',
-                new SessionConfigValidator(self::projectDir() . '/src/Domain/SessionConfigJSONSchema.json')
+                new SessionConfigValidator()
             ),
             new PendingConfigUploads($this->pendingDir, $maxAge)
         );

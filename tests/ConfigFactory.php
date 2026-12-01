@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
  * Builds small, complete (legacy format) region configs for tests, as decoded JSON (objects, not arrays).

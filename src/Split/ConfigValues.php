@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Split;
+namespace MspChallenge\ConfigTools\Split;
 
 /**
  * Helpers for decoded JSON where objects are \stdClass and lists are PHP arrays.

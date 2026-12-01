@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
 
 class GenericNameRegistryTest extends ConfigTestCase
 {

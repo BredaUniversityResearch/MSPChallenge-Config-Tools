@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -8,9 +8,9 @@ use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Process\Process;
 
 /**
- * The config tools are built into a phar from a part of the source of the server (the config commands, the config
- * domain, the schema). That part may not start to use something that the phar does not have: a class of the server
- * outside the config code, or a package that is not in build/config-tools/composer.json. `bin/build-config-tools
+ * The config tools are built into a phar from this repository (src, the schema and bin/config-tools). That part may not
+ * start to use something that the phar does not have: a class outside the tools, or a package that is not in
+ * composer.json. `bin/build-config-tools
  * --check` finds that, offline and in a second: these tests make it fail in a normal test run, so it is found while it
  * is a small fix and not when the workflow builds the release.
  *
@@ -26,7 +26,7 @@ class ConfigToolsBuildTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->project = dirname(__DIR__, 3);
+        $this->project = dirname(__DIR__);
         if (!is_file($this->project . '/bin/build-config-tools')) {
             $this->markTestSkipped('bin/build-config-tools is not in this project');
         }
@@ -57,14 +57,10 @@ class ConfigToolsBuildTest extends TestCase
         $filesystem = new Filesystem();
         $filesystem->copy($this->project . '/bin/config-tools', $copy . '/bin/config-tools');
         $filesystem->copy(
-            $this->project . '/src/Domain/SessionConfigJSONSchema.json',
-            $copy . '/src/Domain/SessionConfigJSONSchema.json'
+            $this->project . '/resources/SessionConfigJSONSchema.json',
+            $copy . '/resources/SessionConfigJSONSchema.json'
         );
-        $filesystem->mirror($this->project . '/src/ConfigTools', $copy . '/src/ConfigTools');
-        $filesystem->mirror($this->project . '/src/Domain/Config', $copy . '/src/Domain/Config');
-        foreach (glob($this->project . '/src/Command/Config*.php') ?: [] as $file) {
-            $filesystem->copy($file, $copy . '/src/Command/' . basename($file));
-        }
+        $filesystem->mirror($this->project . '/src', $copy . '/src');
         return $copy;
     }
 
@@ -85,16 +81,19 @@ class ConfigToolsBuildTest extends TestCase
         $this->assertStringContainsString('self-contained', $said);
     }
 
-    public function testAClassOfTheServerThatTheToolsDoNotHaveIsFound(): void
+    public function testAClassOutsideTheToolsIsFound(): void
     {
         $copy = $this->copyOfTheTools();
         $this->assertSame(0, $this->check($copy)[0], 'the copy is fine as it is');
 
-        $this->addAUseTo($copy, 'src/Command/ConfigListCommand.php', 'App\\Domain\\Helper\\Util');
+        $this->addAUseTo($copy, 'src/Cli/ConfigListCommand.php', 'MspChallenge\\ConfigTools\\Helper\\Util');
         [$exit, $said] = $this->check($copy);
 
         $this->assertSame(1, $exit);
-        $this->assertStringContainsString('src/Command/ConfigListCommand.php uses App\\Domain\\Helper\\Util', $said);
+        $this->assertStringContainsString(
+            'src/Cli/ConfigListCommand.php uses MspChallenge\\ConfigTools\\Helper\\Util',
+            $said
+        );
     }
 
     public function testAPackageThatIsNotInTheToolsIsFound(): void
@@ -103,11 +102,11 @@ class ConfigToolsBuildTest extends TestCase
         $this->assertSame(0, $this->check($copy)[0], 'the copy is fine as it is');
 
         $package = 'Symfony\\Component\\HttpKernel\\KernelInterface';
-        $this->addAUseTo($copy, 'src/Domain/Config/ConfigLoader.php', $package);
+        $this->addAUseTo($copy, 'src/ConfigLoader.php', $package);
         [$exit, $said] = $this->check($copy);
 
         $this->assertSame(1, $exit);
         $this->assertStringContainsString($package, $said);
-        $this->assertStringContainsString('build/config-tools/composer.json', $said);
+        $this->assertStringContainsString('composer.json', $said);
     }
 }

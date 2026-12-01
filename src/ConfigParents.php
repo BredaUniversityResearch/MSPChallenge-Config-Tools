@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
-use App\Domain\Config\Merge\RegionConfigMerger;
-use App\Domain\Config\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
 
 /**
  * Follows the parents of a config.

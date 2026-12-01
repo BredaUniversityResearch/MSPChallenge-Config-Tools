@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config;
+namespace MspChallenge\ConfigTools;
 
 /**
  * A session config that cannot be used: it is not valid JSON, or it does not match the schema.

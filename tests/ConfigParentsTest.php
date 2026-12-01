@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\ConfigParentException;
-use App\Domain\Config\ConfigParents;
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\ConfigParentException;
+use MspChallenge\ConfigTools\ConfigParents;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 class ConfigParentsTest extends ConfigCommandTestCase
 {

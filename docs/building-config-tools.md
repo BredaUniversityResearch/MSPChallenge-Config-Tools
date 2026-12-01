@@ -1,7 +1,7 @@
 # Building the config tools
 
 The config tools (`app:config:split`, `strip`, `merge`, `verify`, `validate` and `list`, see `config-tools-cli.md`) are
-built into files that run without the server:
+built into files that run without PHP packages or a server:
 
 | File | What it is | Needs on the machine that runs it |
 |---|---|---|
@@ -25,16 +25,15 @@ php bin/build-config-tools --check             # is the code of the tools self-c
 php bin/build-config-tools --version=0.1.0     # build/dist/config-tools.phar, and a try of it
 ```
 
-`--check` fails when the part of the server that the tools are made of starts to use something that the phar does not
-have: a class of the server outside the config code, or a package that is not in `build/config-tools/composer.json`.
+`--check` fails when the code of the tools starts to use something that the phar does not have: a class outside
+`MspChallenge\ConfigTools`, or a package that is not in `composer.json` (and in `ALLOWED_VENDOR` of the script).
 Then it says which file and what. There is a test for it (`ConfigToolsBuildTest`), so it fails in a normal test run too.
 
-The build copies the files of the tools to `build/stage`, installs the packages of `build/config-tools/composer.json`
-there (only what the tools need, so the phar is about 2 MB), and makes the phar of it. The constraints of those packages
-follow the server (`composer-symfony7.4.json` and `composer-symfony8.x.json`: json-schema `^6.12`, Symfony 7.4.18 or 8.1).
-For the same packages in every build, run `composer update` once in `build/config-tools` and commit the
-`composer.lock` that it makes: the script uses it when it is there (without it every build takes the newest versions that
-the constraints allow). Then it **tries what it built**
+The build copies `bin/config-tools`, `src` and `resources` to `build/stage`, installs the packages of `composer.json`
+there without the dev packages (only what the tools need, so the phar is about 2 MB), and makes the phar of it. The
+constraints of those packages fit both Symfony versions of the server (json-schema `^6.12`, Symfony 7.4.18 or 8.1).
+Commit the `composer.lock` that `composer update` makes: the script uses it (without it every build takes the newest
+versions that the constraints allow). Then it **tries what it built**
 on a few small configs: it starts, it knows its version, it finds a parent and merges, it validates with the schema (so
 the schema is in the phar), and it fails the way it should for a file that is not there. A build that does not pass
 that is not a build.
@@ -51,11 +50,8 @@ All options: `php bin/build-config-tools --help`. The ones that matter:
 | `--bundle-php=FILE` | A php binary: its folder goes in a zip next to the phar |
 | `--vendor=DIR` | A vendor folder that you have, instead of running composer (offline) |
 
-`build/.gitignore` keeps `build/stage`, `build/dist` and `build/cache` out of git, and `build/config-tools/.gitignore` the
-`vendor` folder that `composer update` makes there. The root `.gitignore` has to **anchor** the entries of the Symfony
-version switch (`/composer.json`, `/composer.lock`, `/symfony.lock`, `/config`): a pattern without the leading slash
-matches at every depth, and then the tool's `composer.json` is never committed and the CI fails without it. Commit
-`build/config-tools/composer.json` and `composer.lock`; `--check` says so when a `.gitignore` still keeps one of them out.
+The `.gitignore` keeps `vendor`, `build/stage` and `build/dist` out of git. `composer.json` and `composer.lock` must be
+committed; `--check` says so when a `.gitignore` keeps one of them out.
 
 ## An executable: PHP inside the file
 
@@ -105,7 +101,8 @@ php bin/release-config-tools
 ```
 
 The script asks what it needs and shows what it will do before it does it. It needs only `git` (the `gh` command is not
-needed). A release is a tag `config-tools-v<version>` that is pushed: the workflow then builds and publishes it.
+needed). A release is a tag `config-tools-v<version>` that is pushed: the workflow then builds and publishes it. The script
+uses the remote `origin` (`--remote=NAME` changes it), so run it in a clone of this repository.
 
 1. It checks that the workflow is in the last commit, runs `php bin/build-config-tools --check`, and tells you about changes
    that are not committed (they are not in a release) and commits that are not pushed (it offers to push them).
@@ -127,10 +124,9 @@ without questions (`--version=6.0.5 --pre --yes`).
 
 - **A pull request** that touches the tools: `--check`, and a build with its try. Nothing is released.
 - **A tag `config-tools-v1.2.3`**: builds, tries, and makes a GitHub release with `config-tools.phar`, the executables and
-  `SHA256SUMS`. The tag has its own prefix because the repository has releases of the server too, and the number is the
-  version of the platform that the tools belong to (`config-tools-v6.0.5`). A release of the tools is never marked
-  "Latest" (that is for the server: `/releases/latest` must keep giving the server), and a version with a `-`
-  (`6.0.5-rc1`) is a pre-release. Whoever wants the tools lists the releases and takes the newest `config-tools-v*`
+  `SHA256SUMS`. The tag keeps the prefix `config-tools-v` that the releases had in the server repository (the moderator
+  script `watch-config-dir.ps1` looks for it), and the number is the version of the platform that the tools belong to
+  (`config-tools-v6.0.5`). A version with a `-` (`6.0.5-pre`, `6.0.5-rc1`) is a pre-release. Whoever wants the tools lists the releases and takes the newest `config-tools-v*`
   that has the file it needs: see R-INT-4 of the config editor requirements.
 - **Run workflow** (by hand): the files are in the run.
 - The phar is built once (job `phar`). The executables are separate jobs (`executable`) that can fail without stopping
@@ -139,13 +135,14 @@ without questions (`--version=6.0.5 --pre --yes`).
 ## What has been tried, and what has not
 
 Tried (on Linux, with a PHP 8.3 and a stand-in for composer, so the build and not the PHP 8.4 syntax): the check (also
-that it finds a class of the server and a package that is not in the tools), building the phar (459 files, 2.2 MB),
+that it finds a class outside the tools and a package that is not in the tools), building the phar (459 files, 2.2 MB),
 the version in the phar, the try of the phar (it found the schema in the phar, which was missing at first: Symfony Console
 reads files other than php files from its own folder), putting a phar behind an executable and refusing a file that is
-not one, and the zip.
+not one, and the zip. (This was done in the server repository, before the tools moved here; the paths changed, the
+way it works did not.)
 
-**Not tried, so expect to iterate:** composer installing the real packages (the constraints follow the server, see
-above, but no lock file has been made yet), a real
+**Not tried, so expect to iterate:** composer installing the real packages from the root `composer.json` (no lock file
+has been made yet), a real
 `micro.sfx` with this phar behind it (static-php-cli warns that a phar does not always run in micro), the Windows build of
 the static PHP, and the workflow itself.
 
@@ -154,7 +151,7 @@ the static PHP, and the workflow itself.
 - **`composer install failed`**: composer is needed to build. Or use `--vendor=DIR` with packages that you have.
 - **`Could not remove ...` at the end** (Windows): a file of `build/stage` was locked for a moment (a virus scanner or the
   indexer). The build is fine; remove the folder by hand, or exclude `build` from the scanner.
-- **`validate does not have the schema`** in the try: the schema (`src/Domain/SessionConfigJSONSchema.json`) is not in
+- **`validate does not have the schema`** in the try: the schema (`resources/SessionConfigJSONSchema.json`) is not in
   the phar.
 - **The executable is flagged by an antivirus**: unsigned programs that unpack themselves are. Sign it, or use the zip.
 - **Out of memory**: the tools allow 1 GB; `CONFIG_TOOLS_MEMORY_LIMIT=2G` changes it for one run.

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
-use App\Domain\Config\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
  * Checks that normalizing a config changed nothing but what is documented. It walks the config as it was and the

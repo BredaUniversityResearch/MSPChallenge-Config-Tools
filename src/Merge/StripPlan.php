@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
 /**
  * What stripping one config file would do. Nothing has been written yet.

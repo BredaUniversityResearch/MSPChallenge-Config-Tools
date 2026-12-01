@@ -1,24 +1,24 @@
 # Config tests
 
-Tests for the session config tooling in `src/Domain/Config` and `src/Command/Config*`: splitting complete configs into
+Tests for the session config tooling in `src` (the namespace `MspChallenge\ConfigTools`): splitting complete configs into
 a generic config (the parent) and small region configs, merging them back, stripping, verifying, parents and
-chains of parents, the loader and validator used by the Server Manager, uploading a config together with the parents
+chains of parents, the loader and validator used by the MSP Challenge server, uploading a config together with the parents
 it needs (in as many steps as it takes), and the commands around them.
 
 ```bash
-vendor/bin/phpunit tests/ServerManager/Config                                  # all of them
-vendor/bin/phpunit tests/ServerManager/Config --filter ConfigLoaderTest        # one class
-vendor/bin/phpunit tests/ServerManager/Config --filter testItFollowsAChainOfParents   # one test
-vendor/bin/phpunit tests/ServerManager/Config --verbose                        # also says why tests were skipped
+vendor/bin/phpunit                                                 # all of them
+vendor/bin/phpunit --filter ConfigLoaderTest        # one class
+vendor/bin/phpunit --filter testItFollowsAChainOfParents   # one test
+vendor/bin/phpunit --verbose                                       # also says why tests were skipped
 ```
 
-543 test cases in 33 classes (data providers count as one case per data set). A full run takes a few minutes (4:42 in the last run, in Docker):
+About 540 test cases in 32 classes (data providers count as one case per data set). A full run takes a few minutes:
 most tests work on the six real configs.
 
 ## The ideas behind the tests
 
-- **The six original configs are the test data.** They come from git revision `d6e5d75` of this repository
-  (`ServerManager/configfiles`), and are downloaded once, checked against pinned SHA-256 sums and cached in
+- **The six original configs are the test data.** They come from git revision `d6e5d75` of the MSPChallenge-Server
+  repository (`ServerManager/configfiles`), and are downloaded once, checked against pinned SHA-256 sums and cached in
   `var/test-fixtures/`. Without network access PHPUnit reports an **error** (never a skip), so a run can not pass by
   testing nothing. Use `MSP_CONFIG_FIXTURES_DIR=<directory with the six configs>` to use a local copy.
 - **Everything has to be lossless.** Splitting, stripping and merging are verified by merging back and comparing with
@@ -47,9 +47,9 @@ most tests work on the six real configs.
 | `ConfigParentsTest` | 29 | `metadata.parent`: the pool of a config, of a parent and of a chain (the child adds and changes layers by name, siblings do not see each other), layer names along the chain, errors for a missing parent, a missing parent higher up, loops, too many levels, a parent that is not a generic config, invalid names and an unreadable file, the real configs through a chain of two generic configs, no parent in the final config. Also: a parent is found by its name in any folder (also in another subtree) and its place and fingerprint are recorded, two parents with the same name, a parent that is nowhere in the tree, a config that has the name of a parent is no parent, and a generic config is told by its content. Also: every problem with a parent has a reason that does not change (missing, ambiguous, loop, too deep, not generic, invalid name, unreadable, required) and details (the parent, what needs it, the paths). |
 | `ConfigTreeTest` | 6 | Configs and parents anywhere in a tree (the layout of the config editor: configs in folders of any depth, a config in the root, notes and other JSON next to them): everything is split where it is and merges back into the originals, a split of what is split changes nothing, an existing generic config is found and written where it is (not a second one in the root), merging finds the parent through the root, verify compares a tree with originals in the same layout, and two parents with the same name stop the commands with an error that names both while nothing is written. These tests assert on the document of the command (`--format=json`). |
 | `ConfigToolsJsonTest` | 30 | What the config commands tell a program (`--format=json`): only the JSON document is printed (also when the command fails), the document and exit codes of every command, `validate` (a parent that is missing, invalid JSON with its line, a config that does not match the schema), `list` (kind, parents nearest first, who uses a parent, names that two files have, other JSON and files that are not valid JSON), `verify`, `strip` and `split` (sizes, what was written, what a check found, warnings), and that `merge` keeps stdout clean in text mode. |
-| `ConfigToolsApplicationTest` | 7 | The config tools without the server (`bin/config-tools`): only the config commands, the folder it is run in is the default config root, relative paths are relative to it, split, verify and validate work without a kernel, a wrong format is a mistake in use, and the script as a program of its own with its exit code (skipped without the `vendor` folder or PHP 8.4). |
+| `ConfigToolsApplicationTest` | 7 | The config tools application (`bin/config-tools`): only the config commands, the folder it is run in is the default config root, relative paths are relative to it, split, verify and validate work without a kernel, a wrong format is a mistake in use, and the script as a program of its own with its exit code (skipped without the `vendor` folder or PHP 8.4). |
 | `ConfigTextOutputTest` | 21 | The text that people read. The text of every command (list, validate, verify, strip, split, also when it fails) is its document rendered by `ConfigTextRenderer`, so it holds nothing that is not in the JSON; and the words that matter: the tables and the sizes in kb, the notes (a dry run, nothing to write, a generic config that is unchanged, nothing left to strip), the headlines of what stops a command, the warnings about copies and versions, what `list` says when there is no generic config yet, what `merge-all` says (a report, what was written, a missing parent), and where `merge` writes its messages. |
-| `ConfigToolsBuildTest` | 3 | The build of the config tools (`bin/build-config-tools --check`, offline): the code that goes in the phar is self-contained. A class of the server outside the config code, or a package that is not in `build/config-tools/composer.json`, is found and named, so it fails in a normal test run and not when the release is built. |
+| `ConfigToolsBuildTest` | 3 | The build of the config tools (`bin/build-config-tools --check`, offline): the code that goes in the phar is self-contained. A class outside the tools, or a package that is not in `composer.json`, is found and named, so it fails in a normal test run and not when the release is built. |
 | `ConfigDocsTest` | 1 | The diagrams of `docs/config-simplification-impl-design`: each Mermaid file in `diagrams/` is in the document (as a `mermaid` block, and linked), and the document has no diagram that is not a file. Two copies of a diagram can not differ without this test failing. |
 | `ConfigReportTest` | 10 | The codes the tools give to what went wrong: a problem with a parent keeps its reason and details, a syntax error is told apart from a config that does not match the schema, every exception gets a code, and the reasons are constants with stable values. |
 | `ConfigLoaderTest` | 39 | The loader of the Server Manager: merging stripped, complete and chained configs, `normalize` (a final config is not merged again), a changed parent is read again, error messages, the merged JSON has the shape of the schema, both shapes readable, and uploads: stored as the complete final config, an unknown parent is refused with the file that is needed, a download that is edited and uploaded again keeps the edit, JSON syntax errors with line numbers, schema errors, uploads of several files (the uploaded parents are used before the ones of the server, and are never stored), and the cache of merged configs: served the second time, shared by loaders with the same pool, a changed config or a changed parent is merged again (also when the parent file keeps its size and its time), a parent that is gone is an error, nothing is cached on failure, a cache that does not work does no harm. Also: every simulation is readable the old and the new way (a name that is taken is not overwritten, a second time changes nothing). Also: a parent in any folder is used and the cache notices a change of it or that it was moved, a second file with the name of a parent is found when a config is merged without the cache (a cache hit does not look for it), and the parents of the server are found anywhere in the tree for an upload. |
@@ -69,13 +69,12 @@ most tests work on the six real configs.
 | `ConfigExcludeCommandTest` | 6 | `--exclude` in the commands: a folder with broken configs stops a split without it and is not seen with it (list, validate, split, merge-all); names, paths and more than one pattern; a parent in an excluded folder is not a parent (no duplicate name, and not found when it is the only one); a file that is named is never left out. |
 | `ConfigVerifyCommandTest` | 9 | `app:config:verify`: configs merged with their parents compared with the originals from a directory or from a git revision, changed configs are reported with their differences, missing originals and parents, a chain of parents, files outside the repository. These tests assert on the document of the command (`--format=json`). |
 | `ConfigFixturesTest` | 6 | The test data itself: the six originals, complete (not stripped), a directory with the same files is accepted, a file that is not the original is rejected, a missing file is reported, the download is cached as a zip with the same bytes. |
-| `ShippedConfigsTest` | 3 | The configs shipped in `ServerManager/configfiles`, in whatever state they are: still the original configs when merged with their parents, stripped ones can not be stripped further, and the generic configs know the layer names. The two checks on stripped configs skip (not fail) while the shipped configs are still complete. |
 
 ## Helpers (not tests)
 
 | Class | Purpose |
 |---|---|
-| `ConfigTestCase` | Base class (a `KernelTestCase`): the real configs, `realSplit()`, a shared merger, normalizer and comparator, and assertions that compare big values by size and MD5, so a failure is reported at once instead of after minutes of diffing. |
+| `ConfigTestCase` | Base class (a plain `TestCase`): the real configs, `realSplit()`, a shared merger, normalizer and comparator, and assertions that compare big values by size and MD5, so a failure is reported at once instead of after minutes of diffing. |
 | `ConfigCommandTestCase` | Base class for tests on a temporary config folder and for the commands: temporary directories, the original configs (`writeOriginals()`), `writeGeneric()` and `writeChildGeneric()` for the parents on the server, `strippedCopy()`, `dropAGenericPortLayer()` (a config that can not be stripped), snapshots of the folder, a fixed terminal width, `text()`. Also the files of an upload as JSON: `genericJson()`, `strippedJson()`, `emptyChildGenericJson()`, `smallConfigJson()`. |
 | `ConfigFactory` | Small synthetic configs for the unit tests. |
 | `ArrayCachePool`, `ArrayCacheItem` | A cache pool in memory that counts its saves, so a test can see whether a cache was used (several loaders can share one, like processes share the cache of the application), and that can be made to fail. |
@@ -83,7 +82,7 @@ most tests work on the six real configs.
 
 ## What these tests do not cover
 
-- **The Server Manager screens.** The upload form (several files), its controller (`GameConfigVersionController`),
+- **The Server Manager screens** (in the server repository). The upload form (several files), its controller (`GameConfigVersionController`),
   the modal (`gameconfigversion_form.html.twig`, `modal-gameconfig_controller.js`) and the cancel route have no
   automated test here. The logic behind them is covered: `ConfigUploads`, `UploadInspector`,
   `PendingConfigUploads` and `ConfigLoader`.
@@ -93,9 +92,10 @@ most tests work on the six real configs.
   rest of the application.
 - **How the text looks in a real terminal.** The renderer is tested through `SymfonyStyle` with a fixed width and without
   colours. Colours, and how a very narrow terminal wraps a table, are not tested.
-- **The commands inside the server.** The tests run the commands the way the kernel builds them, and the config tools
-  application without a kernel. That the container builds the new commands (they take a scalar `$defaultDir` with a
-  default value) is only found out when the application starts.
+- **The commands inside the server.** The tests run the commands in the config tools application, without a kernel.
+  That the container of the server builds them from this package (they take a scalar `$defaultDir` with a default value)
+  is checked by the tests of the server, and by its application starting. The configs that are shipped in the server
+  (`ServerManager/configfiles`) are checked there too (`ShippedConfigsTest`, in the server repository).
 - **Building the phar and the executables.** Only the self-containment of what goes in them is tested here
   (`ConfigToolsBuildTest`). Composer, Box, static PHP and the files that come out are tried by the build script itself
   (it runs the result on a few small configs) and by the workflow `.github/workflows/config-tools.yml`: see

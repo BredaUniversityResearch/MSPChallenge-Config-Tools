@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\Domain\Config\Merge\ConfigNormalizationAudit;
-use App\Domain\Config\Merge\ConfigNormalizer;
-use App\Domain\Config\Split\ConfigSplitter;
+use MspChallenge\ConfigTools\Merge\ConfigNormalizationAudit;
+use MspChallenge\ConfigTools\Merge\ConfigNormalizer;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
 
 /**
  * The audit that normalizing changed nothing but what is documented: it walks the config as it was and the normalized

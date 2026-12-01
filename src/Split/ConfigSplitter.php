@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Domain\Config\Split;
+namespace MspChallenge\ConfigTools\Split;
 
-use App\Domain\Config\Merge\LayerReferences;
-use App\Domain\Config\Merge\RegionConfigMerger;
+use MspChallenge\ConfigTools\Merge\LayerReferences;
+use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 
 /**
  * Splits full MSP Challenge region configs into ONE generic config plus ONE region config per input,

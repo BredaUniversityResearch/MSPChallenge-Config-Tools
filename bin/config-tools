@@ -1,8 +1,8 @@
 #!/usr/bin/env php
 <?php
 
-// The config tools without the server: php bin/config-tools list
-// (the commands are the config commands of the server, see docs/config-tools-cli.md)
+// The config tools on their own: php bin/config-tools list
+// (the app:config:* commands, see docs/config-tools-cli.md)
 
 // the code uses PHP 8.4: say so before PHP stumbles over its syntax
 if (PHP_VERSION_ID < 80400) {
@@ -28,4 +28,4 @@ if ($autoloader === null) {
 }
 require $autoloader;
 
-exit((new App\ConfigTools\ConfigToolsApplication())->run());
+exit((new MspChallenge\ConfigTools\Cli\ConfigToolsApplication())->run());

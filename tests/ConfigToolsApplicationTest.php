@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
-use App\ConfigTools\ConfigToolsApplication;
+use MspChallenge\ConfigTools\Cli\ConfigToolsApplication;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
 /**
- * The config tools on their own: the application of bin/config-tools, without the kernel of the server. $this->dir is
+ * The config tools on their own: the application of bin/config-tools, without a kernel. $this->dir is
  * the folder that the tool is "run in" (its working directory).
  */
 class ConfigToolsApplicationTest extends ConfigCommandTestCase

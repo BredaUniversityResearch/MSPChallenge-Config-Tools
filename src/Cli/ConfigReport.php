@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Command;
+namespace MspChallenge\ConfigTools\Cli;
 
-use App\Domain\Config\ConfigParentException;
-use App\Domain\Config\InvalidSessionConfigException;
-use App\Domain\Config\Merge\NormalizationAuditException;
+use MspChallenge\ConfigTools\ConfigParentException;
+use MspChallenge\ConfigTools\InvalidSessionConfigException;
+use MspChallenge\ConfigTools\Merge\NormalizationAuditException;
 use Symfony\Component\Console\Command\Command;
 
 /**

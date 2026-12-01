@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests\ServerManager\Config;
+namespace MspChallenge\ConfigTools\Tests;
 
 use PHPUnit\Framework\TestCase;
 
@@ -15,7 +15,7 @@ class ConfigDocsTest extends TestCase
 
     public function testTheDiagramsInTheDocumentAreTheFilesOfTheDiagramsFolder(): void
     {
-        $folder = dirname(__DIR__, 3) . '/' . self::FOLDER;
+        $folder = dirname(__DIR__) . '/' . self::FOLDER;
         if (!is_file($folder . '/' . self::DOCUMENT)) {
             $this->markTestSkipped(self::FOLDER . ' is not in this project');
         }

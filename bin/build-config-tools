@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 
-// Builds the config tools without the server: config-tools.phar, and (when a runtime is given) an executable that has
+// Builds the config tools: config-tools.phar, and (when a runtime is given) an executable that has
 // PHP in it, or a zip with PHP next to the phar. The same script runs on a developer machine and in the CI.
 // See docs/building-config-tools.md.
 //
@@ -12,7 +12,7 @@
 //
 // Options:
 //   --check            only check that the code of the tools uses nothing but its own classes and the packages of
-//                      build/config-tools/composer.json; writes nothing
+//                      composer.json; writes nothing
 //   --root=DIR         the project to build from (default: the one this script is in)
 //   --version=X        the version that `config-tools --version` says (default: git describe, or "dev")
 //   --output=DIR       where the results go (default: build/dist)
@@ -27,7 +27,10 @@
 
 declare(strict_types=1);
 
-/** The packages the tools may use (the namespaces of build/config-tools/composer.json), and the attribute only. */
+/** The namespace of the tools: the classes of src/ */
+const NAMESPACE_PREFIX = 'MspChallenge\\ConfigTools\\';
+
+/** The packages the tools may use (the namespaces of composer.json), and the attribute only. */
 const ALLOWED_VENDOR = [
     'Symfony\\Component\\Console',
     'Symfony\\Component\\Filesystem',
@@ -75,9 +78,7 @@ function main(array $argv): void
         fail(
             "A .gitignore keeps these files out of git, so the CI would not have them:\n  - "
             . implode("\n  - ", $ignored)
-            . "\nA pattern such as `composer.json` in the root .gitignore matches at every depth: write "
-            . "`/composer.json` and `/composer.lock` there (only the root symlinks of the Symfony version switch), or "
-            . "un-ignore them in build/config-tools/.gitignore with `!composer.json` and `!composer.lock`."
+            . "\nCommit composer.json and composer.lock, and do not ignore them in a .gitignore."
         );
     }
     if (isset($options['check'])) {
@@ -157,33 +158,27 @@ function stagedFiles(string $root): array
         $files[$relative] = $root . '/' . $relative;
     };
     $add('bin/config-tools');
-    $add('src/Domain/SessionConfigJSONSchema.json');
-    foreach (glob($root . '/src/Command/Config*.php') ?: [] as $file) {
-        $add('src/Command/' . basename($file));
+    $add('resources/SessionConfigJSONSchema.json');
+    if (!is_dir($root . '/src')) {
+        fail("Missing src in $root");
     }
-    foreach (['src/ConfigTools', 'src/Domain/Config'] as $directory) {
-        if (!is_dir($root . '/' . $directory)) {
-            fail("Missing $directory in $root");
-        }
-        foreach (listFiles($root . '/' . $directory) as $file) {
-            $add(ltrim(substr($file, strlen($root)), '/'));
-        }
+    foreach (listFiles($root . '/src') as $file) {
+        $add(ltrim(substr($file, strlen($root)), '/'));
     }
     ksort($files);
     return $files;
 }
 
 /**
- * The files that the build needs from git, and that a .gitignore keeps out of it (the root one ignores composer.json
- * and composer.lock for the switch of the Symfony version): the build would work here, and fail in the CI. Nothing is
- * said when git is not there, or the project is not a git repository.
+ * The files that the build needs from git, and that a .gitignore keeps out of it: the build would work here, and fail
+ * in the CI. Nothing is said when git is not there, or the project is not a git repository.
  *
  * @return string[]
  */
 function ignoredBuildFiles(string $root): array
 {
     $ignored = [];
-    foreach (['build/config-tools/composer.json', 'build/config-tools/composer.lock'] as $file) {
+    foreach (['composer.json', 'composer.lock'] as $file) {
         if (!is_file($root . '/' . $file)) {
             continue;
         }
@@ -196,8 +191,8 @@ function ignoredBuildFiles(string $root): array
 }
 
 /**
- * The tools are built from a part of the source of the server. That part may only use itself and the packages that are
- * in build/config-tools/composer.json, or the phar would not run: say so while it is a small fix.
+ * The tools may only use themselves and the packages that are in composer.json, or the phar would not run: say so
+ * while it is a small fix.
  *
  * @param array<string, string> $files
  * @return string[] what is wrong
@@ -211,10 +206,11 @@ function checkSelfContained(array $files): array
         }
         $code = (string)file_get_contents($path);
         // classes of the project that are used (use statements, and a name that is written out)
-        preg_match_all('/^use (App\\\\[A-Za-z0-9_\\\\]+)(?: as \w+)?;/m', $code, $uses);
-        preg_match_all('/(?<![A-Za-z0-9_])\\\\?(App\\\\[A-Za-z0-9_\\\\]+)/', stripUses($code), $named);
+        $ours = 'MspChallenge\\\\ConfigTools\\\\[A-Za-z0-9_\\\\]+';
+        preg_match_all('/^use (' . $ours . ')(?: as \w+)?;/m', $code, $uses);
+        preg_match_all('/(?<![A-Za-z0-9_])\\\\?(' . $ours . ')/', stripUses($code), $named);
         foreach (array_unique(array_merge($uses[1], $named[1])) as $class) {
-            $classFile = 'src/' . str_replace('\\', '/', substr($class, 4)) . '.php';
+            $classFile = 'src/' . str_replace('\\', '/', substr($class, strlen(NAMESPACE_PREFIX))) . '.php';
             if (!isset($files[$classFile]) && !classIsANamespaceOfStagedFiles($class, $files)) {
                 $problems[] = "$relative uses $class, that is not part of the tools ($classFile)";
             }
@@ -229,7 +225,7 @@ function checkSelfContained(array $files): array
                 $allowed = $allowed || str_starts_with($class, $prefix);
             }
             if (!$allowed) {
-                $problems[] = "$relative uses $class: add its package to build/config-tools/composer.json and to "
+                $problems[] = "$relative uses $class: add its package to composer.json and to "
                     . 'ALLOWED_VENDOR in bin/build-config-tools, or do not use it';
             }
         }
@@ -248,8 +244,8 @@ function stripUses(string $code): string
  */
 function classIsANamespaceOfStagedFiles(string $name, array $files): bool
 {
-    // "App\Domain\Config" in `use App\Domain\Config\Split;` can be a folder: a name that is a namespace of files
-    $folder = 'src/' . str_replace('\\', '/', substr($name, 4)) . '/';
+    // "MspChallenge\ConfigTools" in `use MspChallenge\ConfigTools\Split;` can be a folder: a namespace of files
+    $folder = 'src/' . str_replace('\\', '/', substr($name, strlen(NAMESPACE_PREFIX))) . '/';
     foreach (array_keys($files) as $file) {
         if (str_starts_with($file, $folder)) {
             return true;
@@ -268,13 +264,12 @@ function stage(string $root, string $stage, array $files, ?string $vendor): void
         @mkdir(dirname($stage . '/' . $relative), 0777, true);
         copy($path, $stage . '/' . $relative);
     }
-    $composer = $root . '/build/config-tools/composer.json';
-    if (!is_file($composer)) {
-        fail("Missing build/config-tools/composer.json in $root");
+    if (!is_file($root . '/composer.json')) {
+        fail("Missing composer.json in $root");
     }
-    copy($composer, $stage . '/composer.json');
-    if (is_file($root . '/build/config-tools/composer.lock')) {
-        copy($root . '/build/config-tools/composer.lock', $stage . '/composer.lock');
+    copy($root . '/composer.json', $stage . '/composer.json');
+    if (is_file($root . '/composer.lock')) {
+        copy($root . '/composer.lock', $stage . '/composer.lock');
     }
     if ($vendor !== null) {
         say("Using the packages in $vendor");
@@ -344,7 +339,11 @@ function makePhar(string $stage, string $version): string
  */
 function pharContains(string $relative): bool
 {
-    if ($relative === 'bin/config-tools' || str_starts_with($relative, 'src/')) {
+    if (
+        $relative === 'bin/config-tools'
+        || str_starts_with($relative, 'src/')
+        || str_starts_with($relative, 'resources/')
+    ) {
         return true;
     }
     if (!str_starts_with($relative, 'vendor/')) {

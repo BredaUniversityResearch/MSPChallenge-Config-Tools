@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Domain\Config\Merge;
+namespace MspChallenge\ConfigTools\Merge;
 
-use App\Domain\Config\ConfigDirectory;
-use App\Domain\Config\Split\ConfigValues;
-use App\Domain\Config\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use MspChallenge\ConfigTools\Split\ConfigValues;
+use MspChallenge\ConfigTools\Split\GenericNameRegistry;
 
 /**
  * Plans and performs the stripping of config files: the generic part is removed from a config, so only the
