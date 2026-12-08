@@ -3,6 +3,6 @@
 /build/stage/
 /build/dist/
 /build/cache/
-.phpunit.result.cache
 .idea/
 .vscode/
+.phpunit.cache/

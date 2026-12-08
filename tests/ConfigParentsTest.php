@@ -6,6 +6,7 @@ use MspChallenge\ConfigTools\ConfigDirectory;
 use MspChallenge\ConfigTools\ConfigParentException;
 use MspChallenge\ConfigTools\ConfigParents;
 use MspChallenge\ConfigTools\Split\ConfigValues;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ConfigParentsTest extends ConfigCommandTestCase
 {
@@ -81,9 +82,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
         yield 'a space' => ['my generic'];
     }
 
-    /**
-     * @dataProvider invalidParentNames
-     */
+    #[DataProvider('invalidParentNames')]
     public function testTheNameOfAParentHasToBeAFileNameWithoutAnExtension(string $name): void
     {
         $config = ConfigFactory::json('{"metadata": {}}');

@@ -3,6 +3,7 @@
 namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -86,9 +87,7 @@ class ConfigStripCommandTest extends ConfigCommandTestCase
         $this->assertFileExists($this->dir . '/generic.json', 'generic.json is not touched');
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testAfterApplyingThereIsNothingLeftToStrip(): void
     {
         $this->strip(['--apply' => true]);
@@ -127,9 +126,7 @@ class ConfigStripCommandTest extends ConfigCommandTestCase
         }
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testAConfigCanBeStrippedAgainstAParentThatHasAParent(): void
     {
         $this->writeChildGeneric('public', 'generic');

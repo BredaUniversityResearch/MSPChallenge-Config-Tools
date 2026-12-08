@@ -2,6 +2,7 @@
 
 namespace MspChallenge\ConfigTools\Tests;
 
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
@@ -119,9 +120,7 @@ class ConfigVerifyCommandTest extends ConfigCommandTestCase
         $this->assertSame(0, self::documentOf($tester)['data']['failed']);
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testGitIsAskedForTheRightRevision(): void
     {
         if ((new ExecutableFinder())->find('git') === null) {

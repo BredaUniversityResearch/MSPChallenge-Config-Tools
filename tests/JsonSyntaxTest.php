@@ -3,6 +3,7 @@
 namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\JsonSyntax;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class JsonSyntaxTest extends ConfigTestCase
 {
@@ -17,9 +18,7 @@ class JsonSyntaxTest extends ConfigTestCase
         yield 'a list' => ['[1, [2, [3]]]'];
     }
 
-    /**
-     * @dataProvider validJson
-     */
+    #[DataProvider('validJson')]
     public function testValidJsonHasNoError(string $json): void
     {
         $this->assertNull(JsonSyntax::firstError($json));
@@ -62,9 +61,7 @@ class JsonSyntaxTest extends ConfigTestCase
         ];
     }
 
-    /**
-     * @dataProvider invalidJson
-     */
+    #[DataProvider('invalidJson')]
     public function testTheFirstErrorIsFoundWithItsPlace(string $json, string $expected): void
     {
         $error = JsonSyntax::firstError($json);

@@ -12,7 +12,7 @@ vendor/bin/phpunit --filter testItFollowsAChainOfParents   # one test
 vendor/bin/phpunit --verbose                                       # also says why tests were skipped
 ```
 
-About 540 test cases in 32 classes (data providers count as one case per data set). A full run takes a few minutes:
+About 541 test cases in 32 classes (data providers count as one case per data set). A full run takes a few minutes:
 most tests work on the six real configs.
 
 ## The ideas behind the tests

@@ -5,6 +5,7 @@ namespace MspChallenge\ConfigTools\Tests;
 use MspChallenge\ConfigTools\Cli\ConfigTextRenderer;
 use MspChallenge\ConfigTools\ConfigDirectory;
 use MspChallenge\ConfigTools\ConfigParents;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -74,9 +75,7 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         $this->assertTheTextIsTheDocument('app:config:list', ['--check' => true]);
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testTheTextOfValidateIsItsDocument(): void
     {
         $this->splitTheOriginals();
@@ -87,9 +86,7 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         $this->assertTheTextIsTheDocument('app:config:validate');
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testTheTextOfVerifyIsItsDocument(): void
     {
         $this->splitTheOriginals();
@@ -103,9 +100,7 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         $this->assertTheTextIsTheDocument('app:config:verify', ['--original-dir' => $originals]);
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testTheTextOfStripIsItsDocument(): void
     {
         $this->writeOriginals();
@@ -117,9 +112,7 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         );
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testTheTextOfSplitIsItsDocument(): void
     {
         $this->writeOriginals();

@@ -3,6 +3,7 @@
 namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\ConfigDirectory;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Filesystem\Filesystem;
 
 class ConfigDirectoryTest extends ConfigCommandTestCase
@@ -247,9 +248,7 @@ class ConfigDirectoryTest extends ConfigCommandTestCase
         yield 'empty' => ['', false];
     }
 
-    /**
-     * @dataProvider parentNames
-     */
+    #[DataProvider('parentNames')]
     public function testOnlyFileNamesWithoutTheExtensionAreValidParentNames(string $name, bool $valid): void
     {
         $this->assertSame($valid, ConfigDirectory::isValidParentName($name));

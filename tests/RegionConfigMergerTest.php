@@ -4,6 +4,7 @@ namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 use MspChallenge\ConfigTools\Split\ConfigValues;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class RegionConfigMergerTest extends ConfigTestCase
 {
@@ -584,9 +585,7 @@ class RegionConfigMergerTest extends ConfigTestCase
         $this->assertSame('default', $generic->datamodel->meta[0]->layer_type->{'0'}->displayName);
     }
 
-    /**
-     * @dataProvider formats
-     */
+    #[DataProvider('formats')]
     public function testRegionFormatIsRecognised(string $json, bool $expected): void
     {
         $this->assertSame($expected, RegionConfigMerger::isRegionFormat(ConfigFactory::json($json)));

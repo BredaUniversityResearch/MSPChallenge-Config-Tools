@@ -8,6 +8,7 @@ use MspChallenge\ConfigTools\ConfigParents;
 use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 use MspChallenge\ConfigTools\SessionConfigValidator;
 use MspChallenge\ConfigTools\Split\ConfigValues;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -33,9 +34,7 @@ class ConfigSplitCommandTest extends ConfigCommandTestCase
         return $this->execute('app:config:split', $options + ['--skip-validation' => true]);
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testTheConfigsAreValidatedAgainstTheSchemaUnlessSkipped(): void
     {
         // the original configs are old-style: they are validated in the shape of the schema
@@ -101,9 +100,7 @@ class ConfigSplitCommandTest extends ConfigCommandTestCase
         $this->assertMergesBackToTheOriginals($output);
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testRunningAgainWithOutputDirNeedsForceAndThenOverwritesEverything(): void
     {
         $output = $this->temporaryDirectory();
@@ -270,9 +267,7 @@ class ConfigSplitCommandTest extends ConfigCommandTestCase
         $this->assertContains('original_missing', self::errorCodesOf($tester));
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testALayerThatANewConfigAddsIsAddedAndGoesAgainWhenNoConfigUsesItAnyMore(): void
     {
         $ems = 'Eastern_Med_Sea_basic/Eastern_Med_Sea_basic_1';

@@ -2,6 +2,7 @@
 
 namespace MspChallenge\ConfigTools\Tests;
 
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**
@@ -40,9 +41,7 @@ class ConfigExcludeCommandTest extends ConfigCommandTestCase
         $this->assertContains('NotMaintained/Broken', $files);
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testExcludeLeavesAFolderOutOfEveryCommandThatReadsTheFolder(): void
     {
         $this->withANotMaintainedFolder();

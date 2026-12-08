@@ -3,6 +3,7 @@
 namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\PendingConfigUploads;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class PendingConfigUploadsTest extends ConfigCommandTestCase
 {
@@ -117,9 +118,7 @@ class PendingConfigUploadsTest extends ConfigCommandTestCase
         yield 'empty' => ['', false];
     }
 
-    /**
-     * @dataProvider tokens
-     */
+    #[DataProvider('tokens')]
     public function testOnlyTokensOfTheRightShapeAreAccepted(string $token, bool $valid): void
     {
         $this->assertSame($valid, PendingConfigUploads::isValidToken($token));

@@ -4,6 +4,7 @@ namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\ConfigDirectory;
 use MspChallenge\ConfigTools\ConfigParents;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**
@@ -83,9 +84,7 @@ class ConfigTreeTest extends ConfigCommandTestCase
         $this->assertEveryConfigMergesBackToItsOriginal();
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testASplitOfWhatIsSplitAlreadyChangesNothing(): void
     {
         $this->putLayout();
@@ -101,9 +100,7 @@ class ConfigTreeTest extends ConfigCommandTestCase
         $this->assertSame($before, $this->snapshot());
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testTheGenericConfigIsFoundAndWrittenWhereItIs(): void
     {
         $this->putLayout();

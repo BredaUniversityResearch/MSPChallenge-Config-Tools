@@ -6,6 +6,7 @@ use MspChallenge\ConfigTools\Cli\ConfigReport;
 use MspChallenge\ConfigTools\ConfigParentException;
 use MspChallenge\ConfigTools\InvalidSessionConfigException;
 use MspChallenge\ConfigTools\Merge\NormalizationAuditException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -74,9 +75,7 @@ class ConfigReportTest extends TestCase
         yield 'something else' => [new \LogicException("first line\nsecond line"), 'error'];
     }
 
-    /**
-     * @dataProvider throwables
-     */
+    #[DataProvider('throwables')]
     public function testEveryExceptionGetsACode(\Throwable $e, string $code): void
     {
         $error = ConfigReport::describe($e);

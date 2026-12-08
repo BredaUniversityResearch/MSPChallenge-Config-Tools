@@ -3,6 +3,7 @@
 namespace MspChallenge\ConfigTools\Tests;
 
 use MspChallenge\ConfigTools\Cli\ConfigToolsApplication;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Console\Tester\ApplicationTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
@@ -50,7 +51,10 @@ class ConfigToolsApplicationTest extends ConfigCommandTestCase
     {
         $application = new ConfigToolsApplication($this->dir);
 
-        $commands = array_filter(array_keys($application->all()), static fn(string $name) => str_contains($name, ':'));
+        $commands = array_values(array_filter(
+            array_keys($application->all()),
+            static fn(string $name) => str_contains($name, ':')
+        ));
 
         $this->assertEqualsCanonicalizing([
             'app:config:list',
@@ -96,9 +100,7 @@ class ConfigToolsApplicationTest extends ConfigCommandTestCase
         $this->assertFileExists($this->dir . '/merged/ns.json');
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testItSplitsAndVerifiesWithoutAServer(): void
     {
         $this->writeOriginals();

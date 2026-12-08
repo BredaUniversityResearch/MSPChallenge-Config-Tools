@@ -2,8 +2,9 @@
 
 namespace MspChallenge\ConfigTools\Tests;
 
-use MspChallenge\ConfigTools\ConfigDirectory;
 use MspChallenge\ConfigTools\Cli\ConfigToolsApplication;
+use MspChallenge\ConfigTools\ConfigDirectory;
+use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -85,9 +86,7 @@ class ConfigToolsJsonTest extends ConfigCommandTestCase
         $this->assertStringContainsString('--format is text or json, not "xml"', self::text($tester));
     }
 
-    /**
-     * @group slow
-     */
+    #[Group('slow')]
     public function testNothingButTheDocumentIsPrintedByAnyCommand(): void
     {
         $this->splitTheOriginals();
