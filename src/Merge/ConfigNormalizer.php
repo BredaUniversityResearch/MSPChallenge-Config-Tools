@@ -7,8 +7,8 @@ use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
  * Brings a complete (legacy) config in the form a region config produces after merging, so the two can be
- * compared: CEL, SEL and MEL are moved into simulation_settings, layer_raster_filter_mode and layer_information
- * are removed from every layer (and layer_width and layer_height from layers that are not raster layers),
+ * compared: CEL, SEL and MEL are moved into simulation_settings, layer_information is
+ * removed from every layer (and layer_width and layer_height from layers that are not raster layers),
  * restriction map keys are rebuilt as startlayer|endlayer. The keys are put in the order of a final config
  * (ConfigOrder), so that a normalized config can be compared as text with a merged one.
  */

@@ -549,7 +549,7 @@ class ConfigSplitterTest extends ConfigTestCase
             ConfigFactory::layer(
                 'A_One',
                 'One',
-                ['layer_information' => 'wiki://One', 'layer_raster_filter_mode' => 2]
+                ['layer_information' => 'wiki://One']
             ),
             ConfigFactory::layer('A_Two', 'Two'),
         ]);
@@ -559,11 +559,10 @@ class ConfigSplitterTest extends ConfigTestCase
 
         $this->assertSame(3, $result->dropped['layer_width / layer_height of layers that are not raster layers']);
         $this->assertSame(1, $result->dropped['layer_information with a non-empty value']);
-        $this->assertSame(1, $result->dropped['layer_raster_filter_mode with a value other than 1']);
         $documents = array_merge([$result->generic], array_values($result->regions));
         foreach ($documents as $document) {
             foreach ($document->datamodel->meta as $layer) {
-                foreach (['layer_width', 'layer_height', 'layer_raster_filter_mode', 'layer_information'] as $key) {
+                foreach (['layer_width', 'layer_height', 'layer_information'] as $key) {
                     $this->assertFalse(
                         ConfigValues::has($layer, $key),
                         "$key must be removed from " . ($layer->layer_name ?? $layer->msp_config_generic_name)
@@ -609,6 +608,38 @@ class ConfigSplitterTest extends ConfigTestCase
             2,
             $result->dropped['layer_width / layer_height of layers that are not raster layers']
         );
+        $this->assertSame([], self::differencesToOriginal($result->generic, $result->regions['a/a'], $a));
+        $this->assertSame([], self::differencesToOriginal($result->generic, $result->regions['b/b'], $b));
+    }
+
+    public function testTheRasterFilterModeIsKeptOnEveryLayer(): void
+    {
+        // the client needs layer_raster_filter_mode to draw a raster: it is a normal layer field, not a removal
+        $raster = static fn(string $name, int $mode) => ConfigFactory::layer(
+            $name,
+            'Bathymetry',
+            ['layer_geotype' => 'raster', 'layer_raster_filter_mode' => $mode]
+        );
+        $a = ConfigFactory::config([
+            $raster('A_Bathymetry', 2),
+            ConfigFactory::layer('A_Countries', 'Countries'),
+        ]);
+        $b = ConfigFactory::config([
+            $raster('B_Bathymetry', 3),
+            ConfigFactory::layer('B_Countries', 'Countries'),
+        ]);
+
+        [$result] = self::split(['a/a' => $a, 'b/b' => $b]);
+
+        $generic = $result->generic->datamodel->meta;
+        $this->assertSame(2, $generic[0]->layer_raster_filter_mode, 'a tie goes to the first config');
+        $this->assertSame(1, $generic[1]->layer_raster_filter_mode, 'also kept on a layer that is not a raster');
+        $regionB = $result->regions['b/b']->datamodel->meta;
+        $this->assertSame(3, $regionB[0]->layer_raster_filter_mode, 'the mode of this config is an override');
+        $this->assertArrayNotHasKey('layer_raster_filter_mode with a value other than 1', $result->dropped);
+        $merged = self::merger()->merge($result->generic, $result->regions['b/b']);
+        $this->assertSame(3, $merged->datamodel->meta[0]->layer_raster_filter_mode);
+        $this->assertSame(1, $merged->datamodel->meta[1]->layer_raster_filter_mode);
         $this->assertSame([], self::differencesToOriginal($result->generic, $result->regions['a/a'], $a));
         $this->assertSame([], self::differencesToOriginal($result->generic, $result->regions['b/b'], $b));
     }

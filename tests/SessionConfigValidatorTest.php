@@ -5,6 +5,7 @@ namespace MspChallenge\ConfigTools\Tests;
 use MspChallenge\ConfigTools\InvalidSessionConfigException;
 use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 use MspChallenge\ConfigTools\SessionConfigValidator;
+use MspChallenge\ConfigTools\Split\ConfigSplitter;
 use MspChallenge\ConfigTools\Split\ConfigValues;
 
 /**
@@ -113,9 +114,8 @@ class SessionConfigValidatorTest extends ConfigTestCase
     {
         $config = self::finalConfig();
         foreach ($config->datamodel->meta as $layer) {
-            unset($layer->layer_raster_filter_mode, $layer->layer_information);
-            if ($layer->layer_geotype !== 'raster') {
-                unset($layer->layer_width, $layer->layer_height);
+            foreach (ConfigSplitter::removedLayerKeys($layer) as $key) {
+                unset($layer->{$key});
             }
         }
         $this->assertSame([], self::validator()->errors($config));

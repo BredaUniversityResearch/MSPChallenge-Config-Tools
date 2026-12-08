@@ -33,9 +33,8 @@ use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
  */
 final class ConfigSplitter
 {
-    /** Removed from every layer by the design document. */
+    /** Removed from every layer. */
     public const array REMOVED_LAYER_KEYS = [
-        'layer_raster_filter_mode',
         'layer_information',
     ];
 
@@ -353,7 +352,6 @@ final class ConfigSplitter
                 'layer_width / layer_height of layers that are not raster layers',
                 $key === 'layer_width',
             ],
-            'layer_raster_filter_mode' => ['layer_raster_filter_mode with a value other than 1', $value !== 1],
             'layer_information' => ['layer_information with a non-empty value', $value !== '' && $value !== null],
             default => [$key, false],
         };

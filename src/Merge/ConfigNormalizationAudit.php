@@ -10,7 +10,7 @@ use MspChallenge\ConfigTools\Split\ConfigValues;
  *
  * - CEL, MEL, REL and SEL that were keys of datamodel are in datamodel.simulation_settings, and CEL, MEL and SEL are
  *   there (null) also when the config has none;
- * - layer_information and layer_raster_filter_mode are removed from every layer, and layer_width and layer_height from
+ * - layer_information is removed from every layer, and layer_width and layer_height from
  *   the layers that are not raster layers;
  * - restrictions are the same entries, whatever the keys of the object that holds them (they are compared as a set);
  * - a number with a whole value is written without a fraction (1.0 is 1): a number is compared as a number;
@@ -25,7 +25,9 @@ use MspChallenge\ConfigTools\Split\ConfigValues;
  */
 final class ConfigNormalizationAudit
 {
-    public const array REMOVED_LAYER_KEYS = ['layer_information', 'layer_raster_filter_mode'];
+    // Deliberately not ConfigSplitter::REMOVED_*: the audit is an independent check of the normalizer. With a shared
+    // list a wrong removal would be allowed here too. ConfigNormalizationAuditTest checks that the lists are equal.
+    public const array REMOVED_LAYER_KEYS = ['layer_information'];
     public const array REMOVED_NON_RASTER_LAYER_KEYS = ['layer_width', 'layer_height'];
     public const array MOVED_SIMULATIONS = ['CEL', 'MEL', 'REL', 'SEL'];
     public const array ALWAYS_SIMULATIONS = ['CEL', 'MEL', 'SEL'];

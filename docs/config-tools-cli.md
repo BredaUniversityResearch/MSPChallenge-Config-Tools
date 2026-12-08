@@ -204,8 +204,8 @@ stdout and its messages on stderr, so that a pipe stays clean. The other command
 The document is that of `merge-all` (`root`, `outputDir`, `written`, `results` with `id`, `path`, `kind`, `parents`, `output`,
 `bytes`). What is written is not the final config but its **normalized** form:
 
-- the current shape (`simulation_settings`), and the documented removals of the split (`layer_information`,
-  `layer_raster_filter_mode`, `layer_width` and `layer_height` of layers that are not raster layers,
+- the current shape (`simulation_settings`), and the documented removals of the split
+  (`layer_information`, `layer_width` and `layer_height` of layers that are not raster layers,
   restriction keys as `startlayer|endlayer`): the same rules that `verify` uses on an original before it compares;
 - the keys in the order of a final config: objects alphabetically (keys that are only digits first, in number order), a layer
   as `msp_config_generic_name`, the keys of `RegionConfigMerger::LAYER_KEY_ORDER`, then the others alphabetically. **Lists keep

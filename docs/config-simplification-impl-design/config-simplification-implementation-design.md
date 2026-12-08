@@ -241,7 +241,7 @@ What the form is told is one of four states (`UploadProgress`): *idle* (nothing 
 - **Other simulations.** All keys of `simulation_settings` can be read directly in `datamodel`, unless the name is already used by something else in `datamodel`.
 - **Old configs.** A config in the old format has CEL, SEL, MEL (and REL) directly in `datamodel`. It is accepted everywhere. Merged with a parent, a simulation in the old format wins over the same one in `simulation_settings`; an old-style list in SEL replaces the lists of the other layers, and an old-style `null` means no simulation.
 - **Old sessions and saves.** Their running config is in the old format on disk, and is normalised when it is read.
-- **Dropped fields.** `layer_information` and `layer_raster_filter_mode` are not in a split config and are not needed. `layer_width` and `layer_height` are only kept for raster layers. A complete config that still has them is not changed when it is merged; they only go when a config is converted to a stripped one.
+- **Dropped fields.** `layer_information` is not in a split config and is not needed. `layer_width` and `layer_height` are only kept for raster layers. A complete config that still has them is not changed when it is merged; they only go when a config is converted to a stripped one.
 
 ### 6.6 The order of the keys
 

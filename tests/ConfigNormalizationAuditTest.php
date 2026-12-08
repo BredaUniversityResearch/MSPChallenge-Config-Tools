@@ -126,18 +126,26 @@ class ConfigNormalizationAuditTest extends ConfigTestCase
             . ' "layer_width": 10, "layer_information": "i", "layer_raster_filter_mode": "m"}]}'
         );
         $result = self::datamodel(
-            '{"meta": [{"layer_name": "A", "layer_geotype": "polygon", "x": 1}, {"layer_name": "R",'
-            . ' "layer_geotype": "raster", "layer_width": 10}]}'
+            '{"meta": [{"layer_name": "A", "layer_geotype": "polygon", "layer_raster_filter_mode": "m", "x": 1},'
+            . ' {"layer_name": "R", "layer_geotype": "raster", "layer_width": 10,'
+            . ' "layer_raster_filter_mode": "m"}]}'
         );
         $widthLost = self::datamodel(
-            '{"meta": [{"layer_name": "A", "layer_geotype": "polygon", "x": 1}, {"layer_name": "R",'
-            . ' "layer_geotype": "raster"}]}'
+            '{"meta": [{"layer_name": "A", "layer_geotype": "polygon", "layer_raster_filter_mode": "m", "x": 1},'
+            . ' {"layer_name": "R", "layer_geotype": "raster", "layer_raster_filter_mode": "m"}]}'
+        );
+        $filterModeLost = self::datamodel(
+            '{"meta": [{"layer_name": "A", "layer_geotype": "polygon", "layer_raster_filter_mode": "m", "x": 1},'
+            . ' {"layer_name": "R", "layer_geotype": "raster", "layer_width": 10}]}'
         );
 
         $this->assertSame([], self::audit($source, $result));
         $problems = self::audit($source, $widthLost);
         $this->assertCount(1, $problems, 'layer_width is only removed from layers that are not raster layers');
         $this->assertStringContainsString('layer_width', $problems[0]);
+        $problems = self::audit($source, $filterModeLost);
+        $this->assertCount(1, $problems, 'layer_raster_filter_mode is not a documented removal');
+        $this->assertStringContainsString('layer_raster_filter_mode', $problems[0]);
     }
 
     public function testTheAllowedRemovalsAreTheDocumentedOnes(): void
