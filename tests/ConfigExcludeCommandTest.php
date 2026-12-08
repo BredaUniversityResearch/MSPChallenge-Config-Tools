@@ -40,6 +40,9 @@ class ConfigExcludeCommandTest extends ConfigCommandTestCase
         $this->assertContains('NotMaintained/Broken', $files);
     }
 
+    /**
+     * @group slow
+     */
     public function testExcludeLeavesAFolderOutOfEveryCommandThatReadsTheFolder(): void
     {
         $this->withANotMaintainedFolder();

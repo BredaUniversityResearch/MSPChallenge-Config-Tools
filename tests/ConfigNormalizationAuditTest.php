@@ -211,13 +211,17 @@ class ConfigNormalizationAuditTest extends ConfigTestCase
         $this->assertStringContainsString('as a key of datamodel and in simulation_settings', $problems[0]);
     }
 
-    public function testTheValueDefinitionsOfMelCategoriesMayBeRemovedAndNothingElse(): void
+    public function testLosingTheValueDefinitionsOfMelCategoriesIsFound(): void
     {
         $source = self::datamodel(
             '{"meta": [], "simulation_settings": {"MEL": {"ecologyCategories":'
             . ' [{"name": "x", "valueDefinitions": [1, 2]}]}}}'
         );
-        $result = self::datamodel(
+        $kept = self::datamodel(
+            '{"meta": [], "simulation_settings": {"MEL": {"ecologyCategories":'
+            . ' [{"name": "x", "valueDefinitions": [1, 2]}]}, "CEL": null, "SEL": null}}'
+        );
+        $removed = self::datamodel(
             '{"meta": [], "simulation_settings": {"MEL": {"ecologyCategories": [{"name": "x"}]},'
             . ' "CEL": null, "SEL": null}}'
         );
@@ -225,7 +229,8 @@ class ConfigNormalizationAuditTest extends ConfigTestCase
             '{"meta": [], "simulation_settings": {"MEL": {"ecologyCategories": [{}]}, "CEL": null, "SEL": null}}'
         );
 
-        $this->assertSame([], self::audit($source, $result));
+        $this->assertSame([], self::audit($source, $kept));
+        $this->assertStringContainsString('valueDefinitions: only in the original', self::audit($source, $removed)[0]);
         $this->assertStringContainsString('name: only in the original', self::audit($source, $nameLost)[0]);
     }
 }

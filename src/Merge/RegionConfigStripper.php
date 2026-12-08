@@ -381,14 +381,6 @@ final class RegionConfigStripper
                 LayerReferences::mapSel($part, $forward);
                 $patch = $genericPart === null ? $part : $this->diffSel($genericPart, $part, $present);
             } else {
-                if ($name === 'MEL') {
-                    foreach (is_array($part->ecologyCategories ?? null) ? $part->ecologyCategories : [] as $category) {
-                        if ($category instanceof \stdClass && ConfigValues::has($category, 'valueDefinitions')) {
-                            unset($category->valueDefinitions);
-                            $stats['valueDefinitions removed'] = ($stats['valueDefinitions removed'] ?? 0) + 1;
-                        }
-                    }
-                }
                 if ($genericPart === null) {
                     $patch = $part;
                 } else {

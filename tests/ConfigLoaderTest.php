@@ -155,7 +155,7 @@ class ConfigLoaderTest extends ConfigCommandTestCase
             $this->loader()->merge($this->stripped());
             $this->fail('the parent is not valid JSON');
         } catch (ConfigParentException $e) {
-            $this->assertStringContainsString($this->dir . '/generic.json cannot be used', $e->getMessage());
+            $this->assertStringContainsString($this->dir . '/generic.json cannot be used', str_replace('\\', '/', $e->getMessage()));
         }
     }
 

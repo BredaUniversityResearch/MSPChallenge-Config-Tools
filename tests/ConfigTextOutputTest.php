@@ -74,6 +74,9 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         $this->assertTheTextIsTheDocument('app:config:list', ['--check' => true]);
     }
 
+    /**
+     * @group slow
+     */
     public function testTheTextOfValidateIsItsDocument(): void
     {
         $this->splitTheOriginals();
@@ -84,6 +87,9 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         $this->assertTheTextIsTheDocument('app:config:validate');
     }
 
+    /**
+     * @group slow
+     */
     public function testTheTextOfVerifyIsItsDocument(): void
     {
         $this->splitTheOriginals();
@@ -97,6 +103,9 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         $this->assertTheTextIsTheDocument('app:config:verify', ['--original-dir' => $originals]);
     }
 
+    /**
+     * @group slow
+     */
     public function testTheTextOfStripIsItsDocument(): void
     {
         $this->writeOriginals();
@@ -108,6 +117,9 @@ class ConfigTextOutputTest extends ConfigCommandTestCase
         );
     }
 
+    /**
+     * @group slow
+     */
     public function testTheTextOfSplitIsItsDocument(): void
     {
         $this->writeOriginals();

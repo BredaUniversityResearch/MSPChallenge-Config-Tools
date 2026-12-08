@@ -119,6 +119,9 @@ class ConfigVerifyCommandTest extends ConfigCommandTestCase
         $this->assertSame(0, self::documentOf($tester)['data']['failed']);
     }
 
+    /**
+     * @group slow
+     */
     public function testGitIsAskedForTheRightRevision(): void
     {
         if ((new ExecutableFinder())->find('git') === null) {

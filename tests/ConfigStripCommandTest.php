@@ -86,6 +86,9 @@ class ConfigStripCommandTest extends ConfigCommandTestCase
         $this->assertFileExists($this->dir . '/generic.json', 'generic.json is not touched');
     }
 
+    /**
+     * @group slow
+     */
     public function testAfterApplyingThereIsNothingLeftToStrip(): void
     {
         $this->strip(['--apply' => true]);
@@ -124,6 +127,9 @@ class ConfigStripCommandTest extends ConfigCommandTestCase
         }
     }
 
+    /**
+     * @group slow
+     */
     public function testAConfigCanBeStrippedAgainstAParentThatHasAParent(): void
     {
         $this->writeChildGeneric('public', 'generic');

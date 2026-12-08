@@ -118,10 +118,6 @@ class SessionConfigValidatorTest extends ConfigTestCase
                 unset($layer->layer_width, $layer->layer_height);
             }
         }
-        foreach ($config->datamodel->simulation_settings->MEL->ecologyCategories as $category) {
-            unset($category->valueDefinitions);
-        }
-
         $this->assertSame([], self::validator()->errors($config));
     }
 

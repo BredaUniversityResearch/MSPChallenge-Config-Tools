@@ -96,6 +96,9 @@ class ConfigToolsApplicationTest extends ConfigCommandTestCase
         $this->assertFileExists($this->dir . '/merged/ns.json');
     }
 
+    /**
+     * @group slow
+     */
     public function testItSplitsAndVerifiesWithoutAServer(): void
     {
         $this->writeOriginals();

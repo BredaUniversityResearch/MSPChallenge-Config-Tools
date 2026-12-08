@@ -12,7 +12,6 @@ use MspChallenge\ConfigTools\Split\ConfigValues;
  *   there (null) also when the config has none;
  * - layer_information and layer_raster_filter_mode are removed from every layer, and layer_width and layer_height from
  *   the layers that are not raster layers;
- * - valueDefinitions are removed from the ecologyCategories of MEL;
  * - restrictions are the same entries, whatever the keys of the object that holds them (they are compared as a set);
  * - a number with a whole value is written without a fraction (1.0 is 1): a number is compared as a number;
  * - and the order of the keys is not looked at.
@@ -78,9 +77,7 @@ final class ConfigNormalizationAudit
         foreach ($a as $key => $value) {
             $here = $path . '/' . $key;
             if (!array_key_exists($key, $b)) {
-                if (!$this->mayBeRemoved($path, (string)$key)) {
-                    $this->problem($problems, $here . ': only in the original');
-                }
+                $this->problem($problems, $here . ': only in the original');
                 continue;
             }
             if ($path === '' && $key === 'datamodel' && $value instanceof \stdClass && $b[$key] instanceof \stdClass) {
@@ -94,12 +91,6 @@ final class ConfigNormalizationAudit
                 $this->problem($problems, $path . '/' . $key . ': only in the normalized config');
             }
         }
-    }
-
-    private function mayBeRemoved(string $path, string $key): bool
-    {
-        return $key === 'valueDefinitions'
-            && preg_match('#^/datamodel/simulation_settings/MEL/ecologyCategories\[\d+]$#', $path) === 1;
     }
 
     /**

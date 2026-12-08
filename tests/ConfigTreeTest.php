@@ -83,6 +83,9 @@ class ConfigTreeTest extends ConfigCommandTestCase
         $this->assertEveryConfigMergesBackToItsOriginal();
     }
 
+    /**
+     * @group slow
+     */
     public function testASplitOfWhatIsSplitAlreadyChangesNothing(): void
     {
         $this->putLayout();
@@ -98,6 +101,9 @@ class ConfigTreeTest extends ConfigCommandTestCase
         $this->assertSame($before, $this->snapshot());
     }
 
+    /**
+     * @group slow
+     */
     public function testTheGenericConfigIsFoundAndWrittenWhereItIs(): void
     {
         $this->putLayout();

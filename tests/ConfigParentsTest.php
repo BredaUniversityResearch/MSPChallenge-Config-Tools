@@ -360,7 +360,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
             ConfigParents::fromDirectory(new ConfigDirectory($this->dir))->poolOfParent('base', 'config "c"');
             $this->fail('the parent file is not valid JSON');
         } catch (ConfigParentException $e) {
-            $this->assertStringContainsString($this->dir . '/base.json cannot be used', $e->getMessage());
+            $this->assertStringContainsString($this->dir . '/base.json cannot be used', str_replace('\\', '/', $e->getMessage()));
         }
     }
 

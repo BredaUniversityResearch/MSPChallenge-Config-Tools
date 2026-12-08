@@ -33,6 +33,9 @@ class ConfigSplitCommandTest extends ConfigCommandTestCase
         return $this->execute('app:config:split', $options + ['--skip-validation' => true]);
     }
 
+    /**
+     * @group slow
+     */
     public function testTheConfigsAreValidatedAgainstTheSchemaUnlessSkipped(): void
     {
         // the original configs are old-style: they are validated in the shape of the schema
@@ -98,6 +101,9 @@ class ConfigSplitCommandTest extends ConfigCommandTestCase
         $this->assertMergesBackToTheOriginals($output);
     }
 
+    /**
+     * @group slow
+     */
     public function testRunningAgainWithOutputDirNeedsForceAndThenOverwritesEverything(): void
     {
         $output = $this->temporaryDirectory();
@@ -264,6 +270,9 @@ class ConfigSplitCommandTest extends ConfigCommandTestCase
         $this->assertContains('original_missing', self::errorCodesOf($tester));
     }
 
+    /**
+     * @group slow
+     */
     public function testALayerThatANewConfigAddsIsAddedAndGoesAgainWhenNoConfigUsesItAnyMore(): void
     {
         $ems = 'Eastern_Med_Sea_basic/Eastern_Med_Sea_basic_1';

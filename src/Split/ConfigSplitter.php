@@ -515,14 +515,8 @@ final class ConfigSplitter
             $name = (string)$name;
             $values = $objects[$name] ?? [];
             if ($this->regionOnly('simulation_settings')) {
-                // as they are, apart from the documented removal of the MEL value definitions
-                $parts[$name] = [$values, null, array_map(function (\stdClass $value) use ($name) {
-                    $copy = ConfigValues::clone($value);
-                    if ($name === 'MEL' && is_array($copy->ecologyCategories ?? null)) {
-                        $copy->ecologyCategories = $this->stripValueDefinitions($copy->ecologyCategories);
-                    }
-                    return $copy;
-                }, $values)];
+                // as they are
+                $parts[$name] = [$values, null, array_map(ConfigValues::clone(...), $values)];
                 continue;
             }
             $parts[$name] = [$values, ...match ($name) {
@@ -682,7 +676,6 @@ final class ConfigSplitter
 
     /**
      * MEL is region specific, except the KPI categories (ecologyCategories) which may be generic.
-     * "valueDefinitions" is handled by the client and removed.
      *
      * @param array<string, \stdClass> $mels
      * @return array{0: ?\stdClass, 1: array<string, \stdClass>}
@@ -695,7 +688,7 @@ final class ConfigSplitter
         $categories = [];
         foreach ($mels as $id => $mel) {
             if (is_array($mel->ecologyCategories ?? null)) {
-                $categories[$id] = $this->stripValueDefinitions($mel->ecologyCategories);
+                $categories[$id] = ConfigValues::clone($mel->ecologyCategories);
             }
         }
         $genericCategories = null;
@@ -729,25 +722,6 @@ final class ConfigSplitter
             $generic->ecologyCategories = $genericCategories;
         }
         return [$generic, $patches];
-    }
-
-    /**
-     * @param array $categories
-     * @return array
-     */
-    private function stripValueDefinitions(array $categories): array
-    {
-        $stripped = [];
-        foreach ($categories as $category) {
-            $copy = ConfigValues::clone($category);
-            if ($copy instanceof \stdClass && ConfigValues::has($copy, 'valueDefinitions')) {
-                unset($copy->valueDefinitions);
-                $label = 'MEL ecologyCategories[].valueDefinitions';
-                $this->dropped[$label] = ($this->dropped[$label] ?? 0) + 1;
-            }
-            $stripped[] = $copy;
-        }
-        return $stripped;
     }
 
     /**

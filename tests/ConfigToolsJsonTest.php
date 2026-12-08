@@ -85,6 +85,9 @@ class ConfigToolsJsonTest extends ConfigCommandTestCase
         $this->assertStringContainsString('--format is text or json, not "xml"', self::text($tester));
     }
 
+    /**
+     * @group slow
+     */
     public function testNothingButTheDocumentIsPrintedByAnyCommand(): void
     {
         $this->splitTheOriginals();

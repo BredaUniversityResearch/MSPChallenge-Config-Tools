@@ -233,7 +233,7 @@ What the form is told is one of four states (`UploadProgress`): *idle* (nothing 
 
 **Restrictions are region-specific.** Every region keeps its own `restrictions` (what differs per region: the rules of a region are its own), and the generic config has none. They still refer to layers by generic name, which the merge turns into the layer names of the region. The sections that are never generic are in `ConfigSplitter::REGION_DATAMODEL_KEYS` (the sections that can be on it: `restrictions`, `dependencies`, `simulation_settings`; a section on the list is not voted, every region keeps its own); the layer fields that are never generic (`layer_name`, `layer_download_from_geoserver`, `layer_raster_minimum_value_cutoff`, `layer_property_as_type`) are in `ConfigSplitter::REGION_LAYER_KEYS`.
 
-**MEL** is region-specific, except the categories of the KPIs, which can be generic. The value definitions of the categories are not in a split config: the client handles them.
+**MEL** is region-specific, except the categories of the KPIs, which can be generic.
 
 ### 6.5 Compatibility with the old format
 

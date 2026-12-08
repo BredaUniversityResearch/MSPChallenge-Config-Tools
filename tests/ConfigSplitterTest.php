@@ -669,8 +669,7 @@ class ConfigSplitterTest extends ConfigTestCase
             array_keys(get_object_vars($settings->MEL)),
             'MEL is region specific except the categories'
         );
-        $this->assertFalse(ConfigValues::has($settings->MEL->ecologyCategories[0], 'valueDefinitions'));
-        $this->assertSame(2, $result->dropped['MEL ecologyCategories[].valueDefinitions']);
+        $this->assertTrue(ConfigValues::has($settings->MEL->ecologyCategories[0], 'valueDefinitions'));
 
         $regionA = $result->regions['a/a']->datamodel->simulation_settings;
         $this->assertFalse(ConfigValues::has($regionA, 'CEL'), 'identical to the generic CEL');

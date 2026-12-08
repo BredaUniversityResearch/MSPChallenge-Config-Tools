@@ -39,8 +39,20 @@ abstract class ConfigCommandTestCase extends ConfigTestCase
     protected function tearDown(): void
     {
         putenv($this->terminalWidth === false ? 'COLUMNS' : 'COLUMNS=' . $this->terminalWidth);
-        new Filesystem()->remove($this->temporaryDirectories);
+        $this->removeTemporaryDirectories();
         parent::tearDown();
+    }
+
+    /** git writes its objects read-only, and Windows refuses to delete a read-only file. */
+    private function removeTemporaryDirectories(): void
+    {
+        $filesystem = new Filesystem();
+        foreach ($this->temporaryDirectories as $directory) {
+            if (is_dir($directory . '/.git')) {
+                $filesystem->chmod($directory . '/.git', 0777, 0000, true);
+            }
+        }
+        $filesystem->remove($this->temporaryDirectories);
     }
 
     protected function temporaryDirectory(): string
