@@ -11,6 +11,8 @@ use MspChallenge\ConfigTools\Split\ConfigValues;
  * - The keys of an object are in alphabetical order, the keys that are only digits first, in number order (the types
  *   of a layer: 0, 1, 2, 10). Nothing has a fixed list of keys: a new key (a new simulation, a new field)
  *   finds its place.
+ * - The top level has one fixed first key: metadata, the header of the file (name, parent, hash). A reader can then
+ *   see what a file is from its first bytes, however large the datamodel after it is.
  * - A layer is the one exception: msp_config_generic_name first, then the keys of RegionConfigMerger::LAYER_KEY_ORDER
  *   (the name first, the long fields last), then every other key, alphabetically.
  * - A list keeps its order, and so do the layers of a config: the order of a list can mean something (the order in
@@ -91,6 +93,9 @@ final class ConfigOrder
     {
         $keys = array_map('strval', array_keys(get_object_vars($object)));
         usort($keys, self::compareKeys(...));
+        if ($path === '' && in_array('metadata', $keys, true)) {
+            $keys = array_merge(['metadata'], array_values(array_diff($keys, ['metadata'])));
+        }
         $ordered = new \stdClass();
         foreach ($keys as $key) {
             $ordered->{$key} = self::value($object->{$key}, $path === '' ? $key : $path . '.' . $key);

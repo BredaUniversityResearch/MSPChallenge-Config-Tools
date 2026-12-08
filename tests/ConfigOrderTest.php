@@ -33,6 +33,17 @@ class ConfigOrderTest extends ConfigTestCase
         $this->assertSame(['x', 'Y', 'z'], self::keys($ordered->a), 'also in the objects below');
     }
 
+    public function testMetadataIsTheFirstKeyOfTheConfigAndOnlyOfTheTopLevel(): void
+    {
+        $config = ConfigFactory::json('{"zzz": 1, "datamodel": {"metadata": 2, "a": 3}, "metadata": {"b": 1, "a": 2}}');
+
+        $ordered = ConfigOrder::config($config);
+
+        $this->assertSame(['metadata', 'datamodel', 'zzz'], self::keys($ordered));
+        $this->assertSame(['a', 'metadata'], self::keys($ordered->datamodel), 'below the top level: alphabetical');
+        $this->assertSame(['a', 'b'], self::keys($ordered->metadata));
+    }
+
     public function testANumberWithAWholeValueIsWrittenWithoutAFraction(): void
     {
         $config = ConfigFactory::json(
