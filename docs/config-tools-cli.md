@@ -34,6 +34,7 @@ php bin/console <command> [arguments] [options]       # in the server
 | `app:config:normalize` | Writes every config below the root to another folder (`--output-dir`) in one fixed form: for comparing as text, and as the input of a split |
 | `app:config:verify [files...]` | Checks that configs merged with their parents give the originals they were made from |
 | `app:config:strip [files...]` | Removes what a parent already provides from configs (`--parent=NAME`) |
+| `app:config:overrides` | Lists what the configs override of their parents: per field, and with `--paths` the json path of every override |
 | `app:config:split` | Makes a generic config of the configs that share data, and strips the configs against it |
 
 Options that most commands have:
@@ -234,6 +235,23 @@ the editor writes.
 ```
 
 Ends with the error `verify_failed` (details: `failed`, `total`) when a config does not give its original.
+
+### `app:config:overrides`
+
+Looks at every config that has a parent (`metadata.parent`) and lists the values it gives that its parent gives too, and that
+are different. Values only the region has (its own layers, `layer_name`, `edition_name`, ...) are not overrides. A layer is matched by
+`msp_config_generic_name`, a `layer_info_properties` item by `property_name`.
+
+```json
+{ "data": { "root": "/abs", "paths": false,
+            "fields": [ { "field": "datamodel.meta[].layer_short", "count": 12, "configs": [ { "id": "NS/ns", "count": 12 } ] } ],
+            "results": [ { "id": "NS/ns", "path": "NS/ns.json", "parent": "generic", "count": 12,
+                           "overrides": [ { "path": "datamodel.meta[3].layer_short", "field": "datamodel.meta[].layer_short",
+                                            "layer": "PlayArea", "generic": "", "region": "PA" } ] } ] } }
+```
+
+`field` is the path with every index and list key made general: compare the list with the fields that the schema marks
+`x-overridable`. `--paths` also lists every path in the text output (the JSON always has them).
 
 ### `app:config:strip`
 

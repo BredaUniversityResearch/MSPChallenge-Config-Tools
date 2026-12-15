@@ -58,7 +58,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
 
         $this->assertTrue(ConfigParents::needsParent($config));
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('but no metadata.parent');
+        $this->expectExceptionMessageIsOrContains('but no metadata.parent');
         self::parents([])->poolOf($config, 'config "x"');
     }
 
@@ -89,7 +89,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
         $config->metadata->parent = $name;
 
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('metadata.parent has to be the name of a file');
+        $this->expectExceptionMessageIsOrContains('metadata.parent has to be the name of a file');
         ConfigParents::parentOf($config);
     }
 
@@ -165,14 +165,14 @@ class ConfigParentsTest extends ConfigCommandTestCase
     public function testAMissingParentIsReportedWithTheFileThatIsNeeded(): void
     {
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('The parent "zzz" of config "c" was not found: zzz.json is needed.');
+        $this->expectExceptionMessageIsOrContains('The parent "zzz" of config "c" was not found: zzz.json is needed.');
         self::parents([])->poolOfParent('zzz', 'config "c"');
     }
 
     public function testAMissingParentHigherUpIsReportedAsTheParentOfItsChild(): void
     {
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('The parent "base" of "public" was not found: base.json is needed.');
+        $this->expectExceptionMessageIsOrContains('The parent "base" of "public" was not found: base.json is needed.');
         self::parents(['public' => self::generic(['A'], 'base')])->poolOfParent('public', 'config "c"');
     }
 
@@ -181,14 +181,14 @@ class ConfigParentsTest extends ConfigCommandTestCase
         $parents = self::parents(['a' => self::generic([], 'b'), 'b' => self::generic([], 'a')]);
 
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('The parents of config "c" loop: a -> b -> a');
+        $this->expectExceptionMessageIsOrContains('The parents of config "c" loop: a -> b -> a');
         $parents->poolOfParent('a', 'config "c"');
     }
 
     public function testAParentThatIsItsOwnParentIsALoop(): void
     {
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('loop: a -> a');
+        $this->expectExceptionMessageIsOrContains('loop: a -> a');
         self::parents(['a' => self::generic([], 'a')])->poolOfParent('a', 'config "c"');
     }
 
@@ -200,7 +200,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
         }
 
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('more than ' . ConfigParents::MAX_DEPTH . ' levels of parents');
+        $this->expectExceptionMessageIsOrContains('more than ' . ConfigParents::MAX_DEPTH . ' levels of parents');
         self::parents($files)->poolOfParent('p0', 'config "c"');
     }
 
@@ -209,7 +209,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
         $complete = ConfigFactory::config([ConfigFactory::layer('X_A', 'A')]); // layers have no generic name
 
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('"base" cannot be a parent: layer 0 has no msp_config_generic_name');
+        $this->expectExceptionMessageIsOrContains('"base" cannot be a parent: layer 0 has no msp_config_generic_name');
         self::parents(['base' => $complete])->poolOfParent('base');
     }
 
@@ -266,7 +266,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
         $directory->write($this->dir . '/A/other.json', self::generic(['A']));
 
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('The parent "base" of config "c" was not found: base.json is needed.');
+        $this->expectExceptionMessageIsOrContains('The parent "base" of config "c" was not found: base.json is needed.');
         ConfigParents::fromDirectory($directory)->poolOfParent('base', 'config "c"');
     }
 
@@ -279,7 +279,7 @@ class ConfigParentsTest extends ConfigCommandTestCase
         ); // a config, not a generic config
 
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('"base" cannot be a parent');
+        $this->expectExceptionMessageIsOrContains('"base" cannot be a parent');
         ConfigParents::fromDirectory($directory)->poolOfParent('base');
     }
 

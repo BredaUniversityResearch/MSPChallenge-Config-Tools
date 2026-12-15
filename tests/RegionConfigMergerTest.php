@@ -145,7 +145,7 @@ class RegionConfigMergerTest extends ConfigTestCase
         ));
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('refers to the generic layer "Countries", which is not in the generic config');
+        $this->expectExceptionMessageIsOrContains('refers to the generic layer "Countries", which is not in the generic config');
         self::merger()->merge($generic, self::region());
     }
 

@@ -17,7 +17,7 @@ most tests work on the six real configs.
 
 ## The ideas behind the tests
 
-- **The six original configs are the test data.** They come from git revision `d6e5d75` of the MSPChallenge-Server
+- **The six original configs are the test data.** They come from git revision `d85c2cc` of the MSPChallenge-Server
   repository (`ServerManager/configfiles`), and are downloaded once, checked against pinned SHA-256 sums and cached in
   `var/test-fixtures/`. Without network access PHPUnit reports an **error** (never a skip), so a run can not pass by
   testing nothing. Use `MSP_CONFIG_FIXTURES_DIR=<directory with the six configs>` to use a local copy.

@@ -159,7 +159,7 @@ class ConfigDirectoryTest extends ConfigCommandTestCase
 
         $this->assertSame(['folder/name'], array_keys($directory->resolveFiles(['folder/name.json'], $this->dir)));
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('File not found: nope.json');
+        $this->expectExceptionMessageIsOrContains('File not found: nope.json');
         $directory->resolveFiles(['nope.json'], $this->dir);
     }
 

@@ -89,7 +89,7 @@ class ConfigLoaderTest extends ConfigCommandTestCase
     public function testAStrippedConfigWithoutItsParentIsReported(): void
     {
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('The parent "generic" of the config was not found: generic.json is needed.');
+        $this->expectExceptionMessageIsOrContains('The parent "generic" of the config was not found: generic.json is needed.');
         $this->loader()->merge($this->stripped());
     }
 
@@ -312,7 +312,7 @@ class ConfigLoaderTest extends ConfigCommandTestCase
     {
         $this->assertSame(1, $this->loader()->decode("\xEF\xBB\xBF{\"a\": 1}")->a);
         $this->expectException(InvalidSessionConfigException::class);
-        $this->expectExceptionMessage('not an object');
+        $this->expectExceptionMessageIsOrContains('not an object');
         $this->loader()->decode('[1, 2]');
     }
 
@@ -330,7 +330,7 @@ class ConfigLoaderTest extends ConfigCommandTestCase
     public function testAMissingFileIsReported(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Cannot read contents of the configuration file');
+        $this->expectExceptionMessageIsOrContains('Cannot read contents of the configuration file');
         $this->loader()->mergedJsonOfFile($this->dir . '/nope.json');
     }
 
@@ -504,7 +504,7 @@ class ConfigLoaderTest extends ConfigCommandTestCase
         $this->assertNotSame('', $loader->mergedJson($stripped));
         // but a config that is merged for the first time looks for the parent, and finds two
         $this->expectException(ConfigParentException::class);
-        $this->expectExceptionMessage('The parent "generic" is ambiguous: A/generic.json and B/generic.json');
+        $this->expectExceptionMessageIsOrContains('The parent "generic" is ambiguous: A/generic.json and B/generic.json');
         $loader->mergedJson($otherConfig);
     }
 

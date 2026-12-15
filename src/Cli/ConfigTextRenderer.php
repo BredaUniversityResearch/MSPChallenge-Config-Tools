@@ -55,6 +55,9 @@ final class ConfigTextRenderer
             case 'app:config:split':
                 $this->split($io, $data, $warnings);
                 break;
+            case 'app:config:overrides':
+                $this->overrides($io, $data);
+                break;
             // merge has nothing to report
         }
         $this->errors($io, $command, $errors);
@@ -345,6 +348,46 @@ final class ConfigTextRenderer
     /**
      * @param array<string, mixed> $data
      */
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function overrides(SymfonyStyle $io, array $data): void
+    {
+        $fields = self::arr($data, 'fields');
+        $io->title(sprintf('What the configs override of their parents (%s)', self::str($data, 'root')));
+        if ($fields === []) {
+            $io->text('Nothing is overridden.');
+            return;
+        }
+        $io->table(
+            ['Field', 'Overrides', 'Configs'],
+            array_map(
+                static function ($field) {
+                    $field = (array)$field;
+                    $configs = array_map(
+                        static fn($c) => self::str((array)$c, 'id') . ' (' . ((array)$c)['count'] . ')',
+                        self::arr($field, 'configs')
+                    );
+                    return [self::str($field, 'field'), (string)($field['count'] ?? 0), implode(', ', $configs)];
+                },
+                $fields
+            )
+        );
+        if (!(bool)($data['paths'] ?? false)) {
+            $io->text('Use --paths to list every path.');
+            return;
+        }
+        foreach (self::arr($data, 'results') as $result) {
+            $result = (array)$result;
+            $io->section(self::str($result, 'id') . ' (' . ($result['count'] ?? 0) . ')');
+            foreach (self::arr($result, 'overrides') as $override) {
+                $override = (array)$override;
+                $layer = isset($override['layer']) ? '  [' . self::str($override, 'layer') . ']' : '';
+                $io->writeln(self::str($override, 'path') . $layer);
+            }
+        }
+    }
+
     private function mergeAll(SymfonyStyle $io, array $data, string $verb = 'Merging'): void
     {
         $results = self::arr($data, 'results');

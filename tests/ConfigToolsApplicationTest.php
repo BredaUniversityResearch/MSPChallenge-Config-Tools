@@ -65,6 +65,7 @@ class ConfigToolsApplicationTest extends ConfigCommandTestCase
             'app:config:verify',
             'app:config:strip',
             'app:config:split',
+            'app:config:overrides',
         ], $commands);
         $this->assertSame('config-tools', $application->getName());
         $this->assertSame('dev', $application->getVersion(), 'a build puts the version of the release here');

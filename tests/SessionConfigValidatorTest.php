@@ -88,15 +88,12 @@ class SessionConfigValidatorTest extends ConfigTestCase
         $this->assertSame([], self::validator()->errors($config));
     }
 
-    public function testCelCannotBeNull(): void
+    public function testCelIsNoLongerPartOfTheConfig(): void
     {
         $config = self::finalConfig();
         $config->datamodel->simulation_settings->CEL = null;
 
-        $this->assertStringContainsString(
-            '[datamodel.simulation_settings.CEL]',
-            implode("\n", self::validator()->errors($config))
-        );
+        $this->assertSame([], self::validator()->errors($config));
     }
 
     public function testSimulationSettingsIsRequired(): void

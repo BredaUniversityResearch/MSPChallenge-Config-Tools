@@ -6,7 +6,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * The complete configs the config tests work on: the six originals as they were in git revision
- * d6e5d75 (before they were stripped), so the tests do not depend on what ServerManager/configfiles
+ * d85c2cc (before they were stripped), so the tests do not depend on what ServerManager/configfiles
  * contains now.
  *
  * They are not in the repository: they are downloaded once from GitHub and cached as a zip in
@@ -19,7 +19,7 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 final class ConfigFixtures
 {
-    public const string REVISION = 'd6e5d75195ac4bf25d10ef7cb4342659fa2d22a8';
+    public const string REVISION = 'd85c2cc';
     public const string ENV_DIRECTORY = 'MSP_CONFIG_FIXTURES_DIR';
 
     private const string BASE_URL = 'https://raw.githubusercontent.com/BredaUniversityResearch/MSPChallenge-Server';
@@ -29,7 +29,7 @@ final class ConfigFixtures
     public const array CHECKSUMS = [
         'Baltic_Sea_basic/Baltic_Sea_basic_1' => '45e6bc1ea2062d86781c4da4b1b583c5bb4957d12eb5a5a2981df1b36737f10a',
         'Eastern_Med_Sea_basic/Eastern_Med_Sea_basic_1' => '05f6f2ee025ba7c8b42dd650d5f36a0edc49aafac08e46d6329b7327242882d8',
-        'North_Sea_OR_ELSE_basic/North_Sea_OR_ELSE_basic_1' => 'aa754b66d90b59452a4a74d2100fb7c74a83cb6d10e7edb5f15d4d2788ebebfd',
+        'North_Sea_OR_ELSE_basic/North_Sea_OR_ELSE_basic_1' => 'c86207c6cad93c4eefb606dec5f11da1bf24f745cf6c0ea240b68ea6d878632a',
         'North_Sea_basic/North_Sea_basic_1' => 'f7b454fb577e8cb1af034fb525cca2d05948f2f0b0f164b01602569c63c7ef61',
         'Northern_Mozambique_Channel_basic/Northern_Mozambique_Channel_basic_1' => 'bda53713739c615ef5db07d833d8c90a72ba51c3f8480ba805c59302a8f088d2',
         'Western_Baltic_Sea_basic/Western_Baltic_Sea_basic_1' => 'e1d71fadd9e54d189aa360618c726db4db1de2b53837d51840ec09ee436345f4',
@@ -235,6 +235,12 @@ final class ConfigFixtures
         if (!$zip->close()) {
             throw new \RuntimeException("cannot write $temporary");
         }
-        $filesystem->rename($temporary, $path, true);
+        try {
+            $filesystem->rename($temporary, $path, true);
+        } catch (\Throwable) {
+            // Windows refuses to replace a file another test process has open (ParaTest runs several at once):
+            // that process cached the same files, so ours is not needed
+            @unlink($temporary);
+        }
     }
 }

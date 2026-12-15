@@ -195,7 +195,7 @@ class ConfigUploadsTest extends ConfigCommandTestCase
         $uploads = $this->uploads();
         $waiting = $uploads->submit(null, ['child.json' => self::strippedJson(self::ID)]);
         $parent = json_decode(self::genericJson());
-        $parent->datamodel->simulation_settings->CEL = null; // a config needs its CEL
+        $parent->datamodel->simulation_settings->SEL = 'x'; // not an object
 
         $rejected = $uploads->submit($waiting->token, ['generic.json' => json_encode($parent)]);
         $done = $uploads->submit($waiting->token, ['generic.json' => self::genericJson()]);

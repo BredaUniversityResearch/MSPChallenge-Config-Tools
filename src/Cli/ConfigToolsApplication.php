@@ -37,6 +37,7 @@ final class ConfigToolsApplication extends Application
             new ConfigVerifyCommand($workingDirectory, '.'),
             new ConfigStripCommand($workingDirectory, $validator, '.'),
             new ConfigSplitCommand($workingDirectory, $validator, '.'),
+            new ConfigOverridesCommand($workingDirectory, '.'),
         ]);
     }
 }
