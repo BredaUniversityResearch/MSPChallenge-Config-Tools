@@ -6,7 +6,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * The complete configs the config tests work on: the six originals as they were in git revision
- * d85c2cc (before they were stripped), so the tests do not depend on what ServerManager/configfiles
+ * e17080a (the typos in layer_category fixed), so the tests do not depend on what ServerManager/configfiles
  * contains now.
  *
  * They are not in the repository: they are downloaded once from GitHub and cached as a zip in
@@ -19,7 +19,7 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 final class ConfigFixtures
 {
-    public const string REVISION = 'd85c2cc';
+    public const string REVISION = 'e17080ab69e5d6284e4cafdad70af4a5482645cf';
     public const string ENV_DIRECTORY = 'MSP_CONFIG_FIXTURES_DIR';
 
     private const string BASE_URL = 'https://raw.githubusercontent.com/BredaUniversityResearch/MSPChallenge-Server';
@@ -28,10 +28,10 @@ final class ConfigFixtures
     /** config id => SHA-256 of the file */
     public const array CHECKSUMS = [
         'Baltic_Sea_basic/Baltic_Sea_basic_1' => '45e6bc1ea2062d86781c4da4b1b583c5bb4957d12eb5a5a2981df1b36737f10a',
-        'Eastern_Med_Sea_basic/Eastern_Med_Sea_basic_1' => '05f6f2ee025ba7c8b42dd650d5f36a0edc49aafac08e46d6329b7327242882d8',
+        'Eastern_Med_Sea_basic/Eastern_Med_Sea_basic_1' => 'a7ec0781ecc491e5709f44ddb3b03810544928e3547b9adc67d6f3994dec2cfe',
         'North_Sea_OR_ELSE_basic/North_Sea_OR_ELSE_basic_1' => 'c86207c6cad93c4eefb606dec5f11da1bf24f745cf6c0ea240b68ea6d878632a',
         'North_Sea_basic/North_Sea_basic_1' => 'f7b454fb577e8cb1af034fb525cca2d05948f2f0b0f164b01602569c63c7ef61',
-        'Northern_Mozambique_Channel_basic/Northern_Mozambique_Channel_basic_1' => 'bda53713739c615ef5db07d833d8c90a72ba51c3f8480ba805c59302a8f088d2',
+        'Northern_Mozambique_Channel_basic/Northern_Mozambique_Channel_basic_1' => 'fd8b7068335d0fb842a38aac5f9783dd2c64bdf79fc79a48546f26f3992e554e',
         'Western_Baltic_Sea_basic/Western_Baltic_Sea_basic_1' => 'e1d71fadd9e54d189aa360618c726db4db1de2b53837d51840ec09ee436345f4',
     ];
 

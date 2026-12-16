@@ -53,17 +53,21 @@
                   },
                   "startlayer": {
                     "type": "string",
-                    "x-reference": "layer"
+                    "x-reference": "layer",
+                    "x-ui-first": true
                   },
                   "starttype": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "x-ui-after": "startlayer"
                   },
                   "endlayer": {
                     "type": "string",
-                    "x-reference": "layer"
+                    "x-reference": "layer",
+                    "x-ui-after": "starttype"
                   },
                   "endtype": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "x-ui-after": "endlayer"
                   },
                   "sort": {
                     "type": "string",
@@ -90,16 +94,20 @@
             "type": "object",
             "properties": {
               "plan_id": {
-                "type": "number"
+                "type": "number",
+                "x-ui-first": true
               },
               "plan_country_id": {
-                "type": "number"
+                "type": "number",
+                "x-ui-label": "Country ID"
               },
               "plan_name": {
-                "type": "string"
+                "type": "string",
+                "x-ui-after": "plan_id"
               },
               "plan_gametime": {
-                "type": "number"
+                "type": "number",
+                "x-ui-label": "Game Time"
               },
               "plan_type": {
                 "oneOf": [
@@ -113,12 +121,15 @@
                   },
                   {
                     "type": "string",
-                    "pattern": "^(0|1),(0|1),(0|1)$"
+                    "pattern": "^[01],[01],[01]$"
                   }
-                ]
+                ],
+                "x-ui-label": "Plan Types",
+                "x-ui-after": "plan_name"
               },
               "plan_alters_energy_distribution": {
-                "type": "number"
+                "type": "number",
+                "x-ui-label": "Plan alters energy distributions"
               },
               "layers": {
                 "type": "array",
@@ -126,13 +137,18 @@
                   "type": "object",
                   "properties": {
                     "layer_id": {
-                      "type": "number"
+                      "type": "number",
+                      "x-ui-first": true
                     },
                     "name": {
-                      "type": "string"
+                      "type": "string",
+                      "x-ui-label": "Layer Name",
+                      "x-ui-after": "layer_id",
+                      "x-reference": "layer"
                     },
                     "layer_editing_type": {
-                      "type": "string"
+                      "type": "string",
+                      "x-ui-after": "name"
                     },
                     "geometry": {
                       "type": "array",
@@ -146,7 +162,8 @@
                             "type": "string"
                           },
                           "geometry_persistent": {
-                            "type": "number"
+                            "type": "number",
+                            "x-ui-label": "Persistent Geometry ID"
                           },
                           "geometry": {
                             "type": "string"
@@ -233,10 +250,12 @@
                             "required": []
                           },
                           "country": {
-                            "type": ["number", "null"]
+                            "type": ["number", "null"],
+                            "x-ui-label": "Country ID"
                           },
                           "type": {
-                            "type": "string"
+                            "type": "string",
+                            "x-ui-label": "Layer Type"
                           },
                           "base_geometry_info": {
                             "type": "object",
@@ -245,17 +264,20 @@
                                 "type": "number"
                               },
                               "geometry_mspid": {
-                                "type": "number"
+                                "type": "number",
+                                "x-ui-label": "MSP ID"
                               },
                               "geometry_persistent": {
-                                "type": "number"
+                                "type": "number",
+                                "x-ui-label": "Persistent ID"
                               }
                             },
                             "required": [
                               "geometry_id",
                               "geometry_mspid",
                               "geometry_persistent"
-                            ]
+                            ],
+                            "x-ui-label": "Geometry Info"
                           },
                           "cable": {
                             "type": ["object", "null"],
@@ -267,13 +289,15 @@
                                     "type": "number"
                                   },
                                   "geometry_persistent": {
-                                    "type": "number"
+                                    "type": "number",
+                                    "x-ui-label": "Geometry Persistent"
                                   }
                                 },
                                 "required": [
                                   "geometry_id",
                                   "geometry_persistent"
-                                ]
+                                ],
+                                "x-ui-label": "Energy Connection Start"
                               },
                               "end": {
                                 "type": "object",
@@ -282,13 +306,15 @@
                                     "type": "number"
                                   },
                                   "geometry_persistent": {
-                                    "type": "number"
+                                    "type": "number",
+                                    "x-ui-label": "Geometry Persistent"
                                   }
                                 },
                                 "required": [
                                   "geometry_id",
                                   "geometry_persistent"
-                                ]
+                                ],
+                                "x-ui-label": "Energy Connection End"
                               },
                               "coordinates": {
                                 "type": "string"
@@ -298,7 +324,8 @@
                               "start",
                               "end",
                               "coordinates"
-                            ]
+                            ],
+                            "x-ui-label": "Cable Info"
                           },
                           "energy_output": {
                             "type": ["array", "null"],
@@ -306,7 +333,8 @@
                               "type": "object",
                               "properties": {
                                 "maxcapacity": {
-                                  "type": "number"
+                                  "type": "number",
+                                  "x-ui-label": "Maximum Capacity"
                                 },
                                 "active": {
                                   "type": "number"
@@ -316,7 +344,9 @@
                                 "maxcapacity",
                                 "active"
                               ]
-                            }
+                            },
+                            "x-ui-label": "Energy",
+                            "x-ui-item-label": "maxcapacity"
                           }
                         },
                         "required": [
@@ -327,7 +357,8 @@
                           "type",
                           "base_geometry_info"
                         ]
-                      }
+                      },
+                      "x-ui-item-label": "geometry_id"
                     },
                     "warnings": {
                       "type": "array",
@@ -351,17 +382,20 @@
                                 "type": "number"
                               },
                               "geometry_mspid": {
-                                "type": "number"
+                                "type": "number",
+                                "x-ui-label": "MSP ID"
                               },
                               "geometry_persistent": {
-                                "type": "number"
+                                "type": "number",
+                                "x-ui-label": "Persistent ID"
                               }
                             },
                             "required": [
                               "geometry_id",
                               "geometry_mspid",
                               "geometry_persistent"
-                            ]
+                            ],
+                            "x-ui-label": "Geometry Info"
                           }
                         },
                         "required": [
@@ -369,7 +403,8 @@
                           "geometry_mspid",
                           "base_geometry_info"
                         ]
-                      }
+                      },
+                      "x-ui-item-label": "geometry_id"
                     }
                   },
                   "required": [
@@ -380,7 +415,8 @@
                     "warnings",
                     "deleted"
                   ]
-                }
+                },
+                "x-ui-item-label": "name"
               },
               "grids": {
                 "type": "array",
@@ -388,13 +424,18 @@
                   "type": "object",
                   "properties": {
                     "grid_id": {
-                      "type": "number"
+                      "type": "number",
+                      "x-ui-first": true
                     },
                     "grid_persistent": {
-                      "type": "number"
+                      "type": "number",
+                      "x-ui-label": "Persistent Grid ID",
+                      "x-ui-after": "grid_id"
                     },
                     "name": {
-                      "type": "string"
+                      "type": "string",
+                      "x-ui-label": "Grid Name",
+                      "x-ui-after": "grid_persistent"
                     },
                     "active": {
                       "type": "number"
@@ -405,17 +446,21 @@
                         "type": "object",
                         "properties": {
                           "country": {
-                            "type": "number"
+                            "type": "number",
+                            "x-ui-label": "Country ID"
                           },
                           "expected": {
-                            "type": "number"
+                            "type": "number",
+                            "x-ui-label": "Expected Energy"
                           }
                         },
                         "required": [
                           "country",
                           "expected"
                         ]
-                      }
+                      },
+                      "x-ui-label": "Energy Countries",
+                      "x-ui-item-label": "country"
                     },
                     "removed": {
                       "type": "array",
@@ -433,7 +478,8 @@
                                 "type": "number"
                               },
                               "geometry_persistent": {
-                                "type": "number"
+                                "type": "number",
+                                "x-ui-label": "Persistent Geometry ID"
                               }
                             },
                             "required": [
@@ -459,7 +505,8 @@
                                 "type": "number"
                               },
                               "geometry_persistent": {
-                                "type": "number"
+                                "type": "number",
+                                "x-ui-label": "Persistent Geometry ID"
                               }
                             },
                             "required": [
@@ -483,7 +530,8 @@
                     "removed",
                     "sockets"
                   ]
-                }
+                },
+                "x-ui-item-label": "name"
               },
               "fishing": {
                 "type": "array",
@@ -501,7 +549,8 @@
                       "type": "string"
                     },
                     "text": {
-                      "type": "string"
+                      "type": "string",
+                      "x-ui-label": "Message"
                     },
                     "time": {
                       "type": "number"
@@ -513,11 +562,13 @@
                     "text",
                     "time"
                   ]
-                }
+                },
+                "x-ui-item-label": "user_name"
               },
               "restriction_settings": {
                 "type": "array",
-                "items": {}
+                "items": {},
+                "x-ui-label": "Restrictions"
               }
             },
             "required": [
@@ -533,7 +584,8 @@
               "messages",
               "restriction_settings"
             ]
-          }
+          },
+          "x-ui-item-label": "plan_id"
         },
         "policy_settings": {
           "type": "object",
@@ -542,7 +594,8 @@
               "type": "object",
               "properties": {
                 "all_country_approval": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "x-ui-label": "All teams approve effort change"
                 },
                 "stakeholder_pressure_cool_down": {
                   "type": "number"
@@ -616,7 +669,8 @@
                   "required": [
                     "gear_types",
                     "fleets"
-                  ]
+                  ],
+                  "x-ui-label": "Fleet Information"
                 }
               },
               "required": [
@@ -640,7 +694,8 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Name for this group of items, shown in the graph"
+                    "description": "Name for this group of items, shown in the graph",
+                    "x-ui-label": "Group name"
                   },
                   "entries": {
                     "type": "array",
@@ -649,11 +704,13 @@
                       "properties": {
                         "name": {
                           "type": "string",
-                          "description": "Name for this item, displayed in the graph"
+                          "description": "Name for this item, displayed in the graph",
+                          "x-ui-label": "Item name"
                         },
                         "id": {
                           "type": "integer",
-                          "description": "Unique integer for the item within the selected category"
+                          "description": "Unique integer for the item within the selected category",
+                          "x-ui-label": "Item ID"
                         },
                         "multiline": {
                           "type": "boolean",
@@ -661,7 +718,8 @@
                         },
                         "link": {
                           "type": ["string", "null"],
-                          "description": "Knowledge base entry name for this item"
+                          "description": "Knowledge base entry name for this item",
+                          "x-ui-label": "Knowledge base entry"
                         }
                       },
                       "required": [
@@ -670,7 +728,9 @@
                         "multiline"
                       ]
                     },
-                    "description": "The items that make up the main diagram, between which links can be defined."
+                    "description": "The items that make up the main diagram, between which links can be defined.",
+                    "x-ui-label": "Items",
+                    "x-ui-item-label": "name"
                   }
                 },
                 "required": [
@@ -678,7 +738,8 @@
                   "entries"
                 ]
               },
-              "description": "Main groups to which each of the items can belong."
+              "description": "Main groups to which each of the items can belong.",
+              "x-ui-item-label": "name"
             },
             "links": {
               "type": "array",
@@ -687,11 +748,13 @@
                 "properties": {
                   "fromId": {
                     "type": "integer",
-                    "description": "ID from which the link originates"
+                    "description": "ID from which the link originates",
+                    "x-ui-label": "From item ID"
                   },
                   "toId": {
                     "type": "integer",
-                    "description": "ID of the target item of the link"
+                    "description": "ID of the target item of the link",
+                    "x-ui-label": "To item ID"
                   },
                   "severity": {
                     "type": "integer",
@@ -699,7 +762,8 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "Description to show in the link's info popup"
+                    "description": "Description to show in the link's info popup",
+                    "x-ui-label": "Line description"
                   }
                 },
                 "required": [
@@ -709,7 +773,8 @@
                   "description"
                 ]
               },
-              "description": "Actual links between the items defined in the groups block."
+              "description": "Actual links between the items defined in the groups block.",
+              "x-ui-item-label": "fromId"
             }
           },
           "required": [
@@ -744,7 +809,8 @@
                 "x-reference": "layer"
               },
               "description": "Layers containing shipping lanes used within the shipping model. At least one layer must be defined for the model to function.",
-              "x-overridable": true
+              "x-overridable": true,
+              "x-ui-label": "Shipping Layers"
             },
             "country_border_layer": {
               "type": "string",
@@ -755,17 +821,20 @@
             "shipping_lane_point_merge_distance": {
               "type": "integer",
               "description": "Distance at which shipping lanes points will be merged to optimize the shipping model",
-              "x-overridable-forced": true
+              "x-overridable-forced": true,
+              "x-ui-label": "Point merge distance"
             },
             "shipping_lane_subdivide_distance": {
               "type": "integer",
               "description": "Length at which shipping lanes will be subdivide to improve accuracy of the shipping model",
-              "x-overridable-forced": true
+              "x-overridable-forced": true,
+              "x-ui-label": "Subdivide distance"
             },
             "shipping_lane_implicit_distance_limit": {
               "type": "number",
               "description": "Maximum distance used to create implicit edges (invisible lanes between defined shipping lane layers",
-              "x-overridable-forced": true
+              "x-overridable-forced": true,
+              "x-ui-label": "Implicit lane distance limit"
             },
             "port_layers": {
               "type": "array",
@@ -789,7 +858,8 @@
                 ]
               },
               "description": "Layers containing the ports used within the shipping model",
-              "x-overridable": true
+              "x-overridable": true,
+              "x-ui-item-label": "layer_name"
             },
             "port_intensity": {
               "type": "array",
@@ -807,7 +877,8 @@
                       "properties": {
                         "start_time": {
                           "type": "integer",
-                          "description": "In-Game month at which the port contains this amount of ship, -1 meaning that the intensity level is set before start of the game"
+                          "description": "In-Game month at which the port contains this amount of ship, -1 meaning that the intensity level is set before start of the game",
+                          "x-ui-label": "Starting time"
                         },
                         "ship_type_id": {
                           "type": "integer",
@@ -824,7 +895,8 @@
                         "ship_intensity"
                       ]
                     },
-                    "description": "Amount of a specific type of ship occupying the indicated port at the given month in-game"
+                    "description": "Amount of a specific type of ship occupying the indicated port at the given month in-game",
+                    "x-ui-item-label": "ship_type_id"
                   }
                 },
                 "required": [
@@ -832,7 +904,8 @@
                   "ship_intensity_values"
                 ]
               },
-              "description": "Predefined intensity levels of all ship types at the defined ports for the different moments in time"
+              "description": "Predefined intensity levels of all ship types at the defined ports for the different moments in time",
+              "x-ui-item-label": "port_id"
             },
             "maintenance_destinations": {
               "type": "object",
@@ -847,7 +920,8 @@
                   "type": "number",
                   "description": "Default intensity per square meter for polygon based maintenance layers",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "x-ui-label": "Base intensity / km2"
                 },
                 "point_construction_intensity": {
                   "type": "number",
@@ -893,7 +967,8 @@
                   },
                   "start_time": {
                     "type": "integer",
-                    "description": "Month in In-Game time in which the defined route starts"
+                    "description": "Month in In-Game time in which the defined route starts",
+                    "x-ui-label": "Starting Time"
                   }
                 },
                 "required": [
@@ -904,7 +979,8 @@
                   "start_time"
                 ]
               },
-              "description": "Percentage based intensity from one to another port, distinguishing ship type,  "
+              "description": "Percentage based intensity from one to another port, distinguishing ship type,  ",
+              "x-ui-item-label": "source_port_id"
             },
             "restriction_layer_exceptions": {
               "type": "array",
@@ -937,7 +1013,8 @@
                         },
                         "cost_multiplier": {
                           "type": "number",
-                          "description": "Multiplication factor of the cost of sailing over the associated layer & types"
+                          "description": "Multiplication factor of the cost of sailing over the associated layer & types",
+                          "x-ui-label": "Multiplication factor"
                         }
                       },
                       "required": [
@@ -955,7 +1032,8 @@
                 ]
               },
               "description": "Settings for restricted layers where specific ship types are allowed to move through",
-              "x-overridable": true
+              "x-overridable": true,
+              "x-ui-item-label": "layer_name"
             },
             "output_configuration": {
               "type": "object",
@@ -1045,7 +1123,8 @@
                         "output"
                       ]
                     },
-                    "description": "Range of strengths at which the heatmap is shown, linear interpolation between the ranges is used to create a fluent map"
+                    "description": "Range of strengths at which the heatmap is shown, linear interpolation between the ranges is used to create a fluent map",
+                    "x-ui-item-label": "input"
                   }
                 },
                 "required": [
@@ -1057,26 +1136,31 @@
                 ]
               },
               "description": "Settings for the shipping intensity raster file exported by SEL",
-              "x-overridable-forced": true
+              "x-overridable-forced": true,
+              "x-ui-item-label": "layer_name"
             },
             "heatmap_bleed_config": {
               "type": "object",
               "properties": {
                 "bleed_treshold": {
                   "type": "integer",
-                  "description": "From what values the bleeding effect should start. This value value represents a maximum intensity on a single pixel. Any raster values that are over bleed_treshold bleed over to neighbouring edges."
+                  "description": "From what values the bleeding effect should start. This value value represents a maximum intensity on a single pixel. Any raster values that are over bleed_treshold bleed over to neighbouring edges.",
+                  "x-ui-label": "Treshold"
                 },
                 "bleed_overflow_curve_power": {
                   "type": "number",
-                  "description": "The power of the the function that selects the bleeding kernel."
+                  "description": "The power of the the function that selects the bleeding kernel.",
+                  "x-ui-label": "Overflow curve power"
                 },
                 "bleed_overflow_curve_multiplier": {
                   "type": "number",
-                  "description": "The multiplier applied to the function that selects the bleeding kernel."
+                  "description": "The multiplier applied to the function that selects the bleeding kernel.",
+                  "x-ui-label": "Overflow curve multiplier"
                 },
                 "bleed_number_of_kernels": {
                   "type": "integer",
-                  "description": "The number of bleeding kernels we generate. Each bleeding kernel will cause a bleed over a larger area, and the size of the bleeding is limited by the biggest kernel"
+                  "description": "The number of bleeding kernels we generate. Each bleeding kernel will cause a bleed over a larger area, and the size of the bleeding is limited by the biggest kernel",
+                  "x-ui-label": "Number of kernels"
                 }
               },
               "required": [
@@ -1086,7 +1170,8 @@
                 "bleed_number_of_kernels"
               ],
               "description": "Settings for the bleed levels on the shipping intensity raster file exported by SEL",
-              "x-overridable-forced": true
+              "x-overridable-forced": true,
+              "x-ui-label": "Heatmap bleed settings"
             },
             "ship_types": {
               "type": "array",
@@ -1095,22 +1180,26 @@
                 "properties": {
                   "ship_type_id": {
                     "type": "integer",
-                    "description": "Defines the ship type"
+                    "description": "Defines the ship type",
+                    "x-ui-label": "Type ID"
                   },
                   "ship_type_name": {
                     "type": "string",
-                    "description": "Defines the ship type name"
+                    "description": "Defines the ship type name",
+                    "x-ui-label": "Type name"
                   },
                   "ship_routing_type": {
                     "type": "string",
                     "description": "Defines how the ships in this type are routed",
-                    "enum": ["RegularShipping", "Maintenance"]
+                    "enum": ["RegularShipping", "Maintenance"],
+                    "x-ui-label": "Routing type"
                   },
                   "ship_agility": {
                     "type": "number",
                     "description": "Defines how willing the ship type is to take shortcuts",
                     "minimum": 0,
-                    "maximum": 1
+                    "maximum": 1,
+                    "x-ui-label": "Agility"
                   }
                 },
                 "required": [
@@ -1121,7 +1210,8 @@
                 ]
               },
               "description": "All ship types available within the shipping model",
-              "x-overridable": true
+              "x-overridable": true,
+              "x-ui-item-label": "ship_type_name"
             },
             "layer_type_ship_type_mapping": {
               "type": "array",
@@ -1137,7 +1227,8 @@
                     "items": {
                       "type": "integer"
                     },
-                    "description": "Ship types to actually map to the aforementioned layer type"
+                    "description": "Ship types to actually map to the aforementioned layer type",
+                    "x-ui-label": "Ship types"
                   }
                 },
                 "required": [
@@ -1145,7 +1236,8 @@
                   "ship_type_ids"
                 ]
               },
-              "x-overridable": true
+              "x-overridable": true,
+              "x-ui-item-label": "layer_type"
             },
             "shipping_kpi_config": {
               "type": "array",
@@ -1153,18 +1245,21 @@
                 "type": "object",
                 "properties": {
                   "categoryName": {
-                    "type": "string"
+                    "type": "string",
+                    "x-ui-label": "Name"
                   },
                   "categoryColor": {
                     "type": "string",
                     "x-format": "color",
-                    "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                    "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+                    "x-ui-label": "Colour"
                   },
                   "unit": {
                     "type": "string"
                   },
                   "generateValuesPerPort": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "x-ui-label": "Generated Values per Port"
                   },
                   "categoryValueType": {
                     "type": "string",
@@ -1176,17 +1271,20 @@
                       "type": "object",
                       "properties": {
                         "valueName": {
-                          "type": "string"
+                          "type": "string",
+                          "x-ui-label": "Name"
                         },
                         "valueColor": {
                           "type": "string",
                           "x-format": "color",
-                          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+                          "x-ui-label": "Colour"
                         },
                         "unit": {},
                         "valueDependentCountry": {
                           "type": "integer",
-                          "description": "ID of country that this specific KPI targets, 0 for global (no country specific color when filtering), -1 for country specific generated by client (each country will get this with coloring specific to the filter). Defaults to -1 to keep consistency."
+                          "description": "ID of country that this specific KPI targets, 0 for global (no country specific color when filtering), -1 for country specific generated by client (each country will get this with coloring specific to the filter). Defaults to -1 to keep consistency.",
+                          "x-ui-label": "Country colour display"
                         }
                       },
                       "required": [
@@ -1195,7 +1293,8 @@
                         "unit",
                         "valueDependentCountry"
                       ]
-                    }
+                    },
+                    "x-ui-item-label": "valueName"
                   }
                 },
                 "required": [
@@ -1205,7 +1304,9 @@
                   "categoryValueType"
                 ]
               },
-              "x-overridable-forced": true
+              "x-overridable-forced": true,
+              "x-ui-label": "KPI Configuration",
+              "x-ui-item-label": "categoryName"
             }
           },
           "required": [
@@ -1250,19 +1351,23 @@
             },
             "x_min": {
               "type": "integer",
-              "description": "Minimum position on the x axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)"
+              "description": "Minimum position on the x axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)",
+              "x-ui-label": "X Minimum Position"
             },
             "y_min": {
               "type": "integer",
-              "description": "Minimum position on the y axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)"
+              "description": "Minimum position on the y axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)",
+              "x-ui-label": "Y Minimum Position"
             },
             "x_max": {
               "type": "integer",
-              "description": "Maximum position on the x axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)"
+              "description": "Maximum position on the x axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)",
+              "x-ui-label": "X Maximum Position"
             },
             "y_max": {
               "type": "integer",
-              "description": "Maximum position on the y axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)"
+              "description": "Maximum position on the y axis in world position using EPSG:3035 (ETRS89 / ETRS-LAEA)",
+              "x-ui-label": "Y Maximum Position"
             },
             "initialFishingMapping": {
               "type": "number",
@@ -1282,7 +1387,8 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Name of the layer and environmental pressure in EwE"
+                    "description": "Name of the layer and environmental pressure in EwE",
+                    "x-ui-label": "Environmental Pressure Layer Name"
                   },
                   "policy_filters": {
                     "type": "object",
@@ -1317,17 +1423,20 @@
                       "properties": {
                         "name": {
                           "type": "string",
-                          "x-reference": "layer"
+                          "x-reference": "layer",
+                          "x-ui-label": "Layer Name"
                         },
                         "influence": {
                           "type": "number",
                           "description": "The level of influence this layer has on the pressure at the position of the geometry",
                           "minimum": 0,
-                          "maximum": 1
+                          "maximum": 1,
+                          "x-ui-label": "Layer Influence"
                         },
                         "construction": {
                           "type": "boolean",
-                          "description": "Select when the provided pressure levels only count when the layer is under construction"
+                          "description": "Select when the provided pressure levels only count when the layer is under construction",
+                          "x-ui-label": "When under construction"
                         }
                       },
                       "required": [
@@ -1336,7 +1445,9 @@
                         "construction"
                       ]
                     },
-                    "description": "Layers impacting the specified pressure"
+                    "description": "Layers impacting the specified pressure",
+                    "x-ui-label": "Pressure Layers",
+                    "x-ui-item-label": "name"
                   }
                 },
                 "required": [
@@ -1344,7 +1455,8 @@
                   "layers"
                 ]
               },
-              "description": "Pressures associated to the ecological model impacting the environment"
+              "description": "Pressures associated to the ecological model impacting the environment",
+              "x-ui-item-label": "name"
             },
             "fishing": {
               "type": "array",
@@ -1353,7 +1465,8 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Name of the layer and fishing effort pressure in EwE"
+                    "description": "Name of the layer and fishing effort pressure in EwE",
+                    "x-ui-label": "Fishing Effort Pressure Layer Name"
                   },
                   "policy_filters": {
                     "type": "object",
@@ -1387,7 +1500,8 @@
                   "policy_filters"
                 ]
               },
-              "description": "Distribution of fishing for varying fishing types in the seabasin"
+              "description": "Distribution of fishing for varying fishing types in the seabasin",
+              "x-ui-item-label": "name"
             },
             "outcomes": {
               "type": "array",
@@ -1396,11 +1510,13 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Name of the layer and outcome in EwE"
+                    "description": "Name of the layer and outcome in EwE",
+                    "x-ui-label": "Outcome Layer Name"
                   },
                   "subcategory": {
                     "type": "string",
-                    "description": "Name of the subcategory the outcome should be placed in"
+                    "description": "Name of the subcategory the outcome should be placed in",
+                    "x-ui-label": "Outcome Subcategory"
                   }
                 },
                 "required": [
@@ -1408,7 +1524,8 @@
                   "subcategory"
                 ]
               },
-              "description": "Settings for outcomes of MEL / Ecopath with Ecosim fed into the game"
+              "description": "Settings for outcomes of MEL / Ecopath with Ecosim fed into the game",
+              "x-ui-item-label": "name"
             },
             "ecologyCategories": {
               "type": "array",
@@ -1423,11 +1540,13 @@
                     "type": "string",
                     "description": "Colour of the category in the KPI graphs",
                     "x-format": "color",
-                    "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+                    "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+                    "x-ui-label": "Category colour"
                   },
                   "unit": {
                     "type": "string",
-                    "description": "Unit of the category in the KPI graphs"
+                    "description": "Unit of the category in the KPI graphs",
+                    "x-ui-label": "Category Unit"
                   },
                   "valueDefinitions": {
                     "type": "array",
@@ -1443,11 +1562,13 @@
                         },
                         "unit": {
                           "type": "string",
-                          "description": "Unit of the value in the KPI graphs"
+                          "description": "Unit of the value in the KPI graphs",
+                          "x-ui-label": "Value Unit"
                         },
                         "valueDependentCountry": {
                           "type": "integer",
-                          "description": "ID of country that this specific KPI targets, 0 for global (no country specific color when filtering), -1 for country specific generated by client (each country will get this with coloring specific to the filter). Defaults to -1 to keep consistency."
+                          "description": "ID of country that this specific KPI targets, 0 for global (no country specific color when filtering), -1 for country specific generated by client (each country will get this with coloring specific to the filter). Defaults to -1 to keep consistency.",
+                          "x-ui-label": "Country colour display"
                         }
                       },
                       "required": [
@@ -1457,7 +1578,9 @@
                         "valueDependentCountry"
                       ]
                     },
-                    "description": "Values associated to the category"
+                    "description": "Values associated to the category",
+                    "x-ui-label": "Category Values",
+                    "x-ui-item-label": "valueName"
                   }
                 },
                 "required": [
@@ -1467,7 +1590,8 @@
                 ]
               },
               "description": "Settings for the visualization of ecology categories and values of MEL inside the KPI graphs",
-              "x-overridable": true
+              "x-overridable": true,
+              "x-ui-item-label": "categoryName"
             },
             "eco": {
               "type": "array",
@@ -1476,7 +1600,8 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Name of the ecological fishing pressure in EwE"
+                    "description": "Name of the ecological fishing pressure in EwE",
+                    "x-ui-label": "Ecological Fishing Pressure Name"
                   },
                   "policy_filters": {
                     "type": "object",
@@ -1510,7 +1635,9 @@
                   "policy_filters"
                 ]
               },
-              "description": "Pressures to which ecological fishing can be applied to"
+              "description": "Pressures to which ecological fishing can be applied to",
+              "x-ui-label": "Ecological Fishing Pressures",
+              "x-ui-item-label": "name"
             }
           },
           "required": [
@@ -1540,59 +1667,75 @@
               "layer_name": {
                 "type": "string",
                 "description": "Name of the layer file as uploaded on GeoServer",
-                "x-ui-section": "General Settings"
+                "x-ui-section": "General Settings",
+                "x-ui-label": "Name"
+              },
+              "msp_config_generic_name": {
+                "type": "string",
+                "description": "The layer of the generic config this layer builds on (a region only; the merged config does not have it)",
+                "x-reference": "generic_layer",
+                "x-ui-section": "General Settings",
+                "x-ui-after": "layer_name"
               },
               "layer_geotype": {
                 "type": "string",
                 "description": "The type of geometry the data layer consists of",
                 "enum": ["polygon", "point", "line", "raster"],
                 "x-ui-section": "General Settings",
-                "x-ui-after": "layer_name"
+                "x-ui-after": "msp_config_generic_name",
+                "x-ui-label": "Geotype"
               },
               "layer_entity_value_max": {
                 "type": ["number", "null"],
                 "x-overridable-forced": true,
                 "x-ui-section": "General Settings",
-                "x-ui-after": "layer_geotype"
+                "x-ui-after": "layer_geotype",
+                "x-ui-label": "Max value of the raster cells that should be used"
               },
               "layer_short": {
                 "type": "string",
                 "description": "The name of the layer as shown inside the game",
                 "x-overridable": true,
                 "x-ui-section": "General Settings",
-                "x-ui-after": "layer_entity_value_max"
+                "x-ui-after": "layer_entity_value_max",
+                "x-ui-label": "Short"
               },
               "layer_category": {
                 "type": "string",
                 "description": "The category this layer is part of",
                 "x-overridable-forced": true,
                 "x-ui-section": "General Settings",
-                "x-ui-after": "layer_short"
+                "x-ui-after": "layer_short",
+                "enum": ["activities", "ecology", "management"]
               },
               "layer_subcategory": {
                 "type": "string",
                 "description": "The sub-category this layer is part of",
                 "x-overridable-forced": true,
                 "x-ui-section": "General Settings",
-                "x-ui-after": "layer_category"
+                "x-ui-after": "layer_category",
+                "enum": ["aquaculture", "biodiversity_indicator", "birds_&_mammals", "cables_&_pipelines", "energy", "environmental_conditions", "fish", "fishing", "governance", "macrobenthos", "mining_&_aggregate_extraction", "other", "pressure", "protected_areas", "recreational", "sensitive_areas", "shipping", "turtles_&_octopuses"]
               },
               "layer_download_from_geoserver": {
                 "type": "number",
                 "enum": [0, 1],
                 "x-ui-widget": "checkbox",
                 "x-ui-section": "General Settings",
-                "x-ui-after": "layer_subcategory"
+                "x-ui-after": "layer_subcategory",
+                "x-ui-label": "Download from Geoserver"
               },
               "layer_width": {
                 "type": "integer",
                 "x-overridable-forced": true,
-                "x-ui-section": "Raster Settings"
+                "x-ui-section": "Raster Settings",
+                "x-ui-label": "Raster Width"
               },
               "layer_height": {
                 "type": "integer",
                 "x-overridable-forced": true,
                 "x-ui-section": "Raster Settings",
-                "x-ui-after": "layer_width"
+                "x-ui-after": "layer_width",
+                "x-ui-label": "Raster Height"
               },
               "layer_raster_material": {
                 "type": "string",
@@ -1600,40 +1743,46 @@
                 "enum": ["RasterMELNew", "RasterMELCustomizable", "RasterPosNegative"],
                 "x-overridable-forced": true,
                 "x-ui-section": "Raster Settings",
-                "x-ui-after": "layer_height"
+                "x-ui-after": "layer_height",
+                "x-ui-label": "Raster Material"
               },
               "layer_raster_filter_mode": {
                 "type": "number",
                 "enum": [0, 1, 2],
                 "x-enum-labels": ["Point", "Bilinear", "Trilinear"],
                 "x-ui-section": "Raster Settings",
-                "x-ui-after": "layer_raster_material"
+                "x-ui-after": "layer_raster_material",
+                "x-ui-label": "Filter Mode"
               },
               "layer_raster_color_interpolation": {
                 "type": "number",
                 "enum": [0, 1],
                 "x-enum-labels": ["Linear", "Point"],
                 "x-ui-section": "Raster Settings",
-                "x-ui-after": "layer_raster_filter_mode"
+                "x-ui-after": "layer_raster_filter_mode",
+                "x-ui-label": "Color Interpolation Mode"
               },
               "layer_raster_pattern": {
                 "type": "string",
                 "description": "The pattern used to render this raster",
                 "enum": ["Default", "MEL_pattern", "MEL_pattern_dense", "MEL_patten_dense2"],
                 "x-ui-section": "Raster Settings",
-                "x-ui-after": "layer_raster_color_interpolation"
+                "x-ui-after": "layer_raster_color_interpolation",
+                "x-ui-label": "Raster Pattern"
               },
               "layer_raster_minimum_value_cutoff": {
                 "type": "number",
                 "x-ui-section": "Raster Settings",
-                "x-ui-after": "layer_raster_pattern"
+                "x-ui-after": "layer_raster_pattern",
+                "x-ui-label": "Raster Minimum Cutoff Value"
               },
               "layer_active": {
                 "type": "number",
                 "enum": [0, 1],
                 "x-ui-widget": "checkbox",
                 "x-overridable-forced": true,
-                "x-ui-section": "Interaction Settings"
+                "x-ui-section": "Interaction Settings",
+                "x-ui-label": "Active"
               },
               "layer_selectable": {
                 "type": "number",
@@ -1641,7 +1790,8 @@
                 "x-ui-widget": "checkbox",
                 "x-overridable-forced": true,
                 "x-ui-section": "Interaction Settings",
-                "x-ui-after": "layer_active"
+                "x-ui-after": "layer_active",
+                "x-ui-label": "Selectable"
               },
               "layer_editable": {
                 "type": "number",
@@ -1649,7 +1799,8 @@
                 "x-ui-widget": "checkbox",
                 "x-overridable": true,
                 "x-ui-section": "Interaction Settings",
-                "x-ui-after": "layer_selectable"
+                "x-ui-after": "layer_selectable",
+                "x-ui-label": "Editable"
               },
               "layer_toggleable": {
                 "type": "number",
@@ -1657,7 +1808,8 @@
                 "x-ui-widget": "checkbox",
                 "x-overridable-forced": true,
                 "x-ui-section": "Interaction Settings",
-                "x-ui-after": "layer_editable"
+                "x-ui-after": "layer_editable",
+                "x-ui-label": "Toggleable"
               },
               "layer_active_on_start": {
                 "type": "number",
@@ -1665,7 +1817,8 @@
                 "x-ui-widget": "checkbox",
                 "x-overridable-forced": true,
                 "x-ui-section": "Interaction Settings",
-                "x-ui-after": "layer_toggleable"
+                "x-ui-after": "layer_toggleable",
+                "x-ui-label": "Active on Start"
               },
               "layer_green": {
                 "type": "number",
@@ -1673,23 +1826,27 @@
                 "x-ui-widget": "checkbox",
                 "x-overridable-forced": true,
                 "x-ui-section": "Interaction Settings",
-                "x-ui-after": "layer_active_on_start"
+                "x-ui-after": "layer_active_on_start",
+                "x-ui-label": "Green"
               },
               "layer_tooltip": {
                 "type": ["string", "null"],
                 "x-overridable-forced": true,
-                "x-ui-section": "Info Settings"
+                "x-ui-section": "Info Settings",
+                "x-ui-label": "Tooltip"
               },
               "layer_information": {
                 "type": ["string", "null"],
                 "x-ui-section": "Info Settings",
-                "x-ui-after": "layer_tooltip"
+                "x-ui-after": "layer_tooltip",
+                "x-ui-label": "Information"
               },
               "layer_media": {
                 "type": ["string", "null"],
                 "x-overridable-forced": true,
                 "x-ui-section": "Info Settings",
-                "x-ui-after": "layer_information"
+                "x-ui-after": "layer_information",
+                "x-ui-label": "Media Link"
               },
               "layer_text_info": {
                 "type": ["object", "null"],
@@ -1711,7 +1868,8 @@
                       "Current",
                       "View",
                       "Edit"
-                    ]
+                    ],
+                    "x-ui-label": "Text State"
                   },
                   "text_color": {
                     "type": "string"
@@ -1724,13 +1882,16 @@
                     "type": "number"
                   },
                   "x": {
-                    "type": "number"
+                    "type": "number",
+                    "x-ui-label": "X Offset"
                   },
                   "y": {
-                    "type": "number"
+                    "type": "number",
+                    "x-ui-label": "Y Offset"
                   },
                   "z": {
-                    "type": "number"
+                    "type": "number",
+                    "x-ui-label": "Z Offset"
                   }
                 },
                 "required": [
@@ -1765,32 +1926,38 @@
                   ]
                 },
                 "x-overridable-forced": true,
-                "x-ui-section": "States"
+                "x-ui-section": "States",
+                "x-ui-label": "States",
+                "x-ui-item-label": "state"
               },
               "layer_editing_type": {
                 "type": "string",
                 "enum": ["", "cable", "transformer", "socket", "sourcepoint", "sourcepolygon", "sourcepolygonpoint", "multitype", "protection", "multitypesourcepolygon"],
                 "x-enum-labels": ["none", "cable", "transformer", "socket", "sourcepoint", "sourcepolygon", "sourcepolygonpoint", "multitype", "protection", "multitypesourcepolygon"],
                 "x-overridable-forced": true,
-                "x-ui-section": "Editing Types"
+                "x-ui-section": "Editing Types",
+                "x-ui-label": "Editing Type"
               },
               "layer_special_entity_type": {
                 "type": "string",
                 "enum": ["Default", "ShippingLine"],
                 "x-ui-section": "Editing Types",
-                "x-ui-after": "layer_editing_type"
+                "x-ui-after": "layer_editing_type",
+                "x-ui-label": "Special Entity Type"
               },
               "layer_depth": {
                 "type": "integer",
                 "description": "Layering position, the higher the number the further on top the layer is placed (2 = in front of 1)",
                 "x-overridable": true,
                 "x-ui-section": "Editing Types",
-                "x-ui-after": "layer_special_entity_type"
+                "x-ui-after": "layer_special_entity_type",
+                "x-ui-label": "Depth"
               },
               "layer_property_as_type": {
                 "description": "Which layer geometry property should be considered the type (see also 'Geometry property value')",
                 "x-ui-section": "Editing Types",
-                "x-ui-after": "layer_depth"
+                "x-ui-after": "layer_depth",
+                "x-ui-label": "Geometry property as type"
               },
               "layer_type": {
                 "type": "object",
@@ -1800,7 +1967,8 @@
                     "x-ui-sections": ["Polygon Visuals", "Inner Glow", "Line Visuals", "Point Visuals", "Additional Information", "EwE information"],
                     "properties": {
                       "displayName": {
-                        "type": ["string", "null"]
+                        "type": ["string", "null"],
+                        "x-ui-label": "Name"
                       },
                       "approval": {
                         "type": "string",
@@ -1810,103 +1978,121 @@
                         "type": "integer"
                       },
                       "map_type": {
-                        "description": "Layer geometry property value belonging to this type (see also 'Geometry property as type'). Note: enter 'other' to map all remaining properties to this type."
+                        "description": "Layer geometry property value belonging to this type (see also 'Geometry property as type'). Note: enter 'other' to map all remaining properties to this type.",
+                        "x-ui-label": "Geometry property value"
                       },
                       "displayPolygon": {
                         "type": "number",
                         "enum": [0, 1],
                         "x-ui-widget": "checkbox",
-                        "x-ui-section": "Polygon Visuals"
+                        "x-ui-section": "Polygon Visuals",
+                        "x-ui-label": "Show Polygons"
                       },
                       "polygonColor": {
                         "type": "string",
                         "x-format": "color",
                         "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
                         "x-ui-section": "Polygon Visuals",
-                        "x-ui-after": "displayPolygon"
+                        "x-ui-after": "displayPolygon",
+                        "x-ui-label": "Color"
                       },
                       "polygonPatternName": {
                         "type": ["string", "null"],
                         "x-ui-section": "Polygon Visuals",
-                        "x-ui-after": "polygonColor"
+                        "x-ui-after": "polygonColor",
+                        "x-ui-label": "Pattern Name"
                       },
                       "innerGlowEnabled": {
                         "type": "number",
                         "enum": [0, 1],
                         "x-ui-widget": "checkbox",
-                        "x-ui-section": "Inner Glow"
+                        "x-ui-section": "Inner Glow",
+                        "x-ui-label": "Show Inner Glow"
                       },
                       "innerGlowRadius": {
                         "type": "integer",
                         "x-ui-section": "Inner Glow",
-                        "x-ui-after": "innerGlowEnabled"
+                        "x-ui-after": "innerGlowEnabled",
+                        "x-ui-label": "Radius"
                       },
                       "innerGlowIterations": {
                         "type": "integer",
                         "x-ui-section": "Inner Glow",
-                        "x-ui-after": "innerGlowRadius"
+                        "x-ui-after": "innerGlowRadius",
+                        "x-ui-label": "Iterations"
                       },
                       "innerGlowMultiplier": {
                         "type": "number",
                         "x-ui-section": "Inner Glow",
-                        "x-ui-after": "innerGlowIterations"
+                        "x-ui-after": "innerGlowIterations",
+                        "x-ui-label": "Multiplier"
                       },
                       "innerGlowPixelSize": {
                         "type": "number",
                         "x-ui-section": "Inner Glow",
-                        "x-ui-after": "innerGlowMultiplier"
+                        "x-ui-after": "innerGlowMultiplier",
+                        "x-ui-label": "Pixel Size"
                       },
                       "displayLines": {
                         "type": "number",
                         "enum": [0, 1],
                         "x-ui-widget": "checkbox",
-                        "x-ui-section": "Line Visuals"
+                        "x-ui-section": "Line Visuals",
+                        "x-ui-label": "Show Lines"
                       },
                       "lineColor": {
                         "type": "string",
                         "x-format": "color",
                         "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
                         "x-ui-section": "Line Visuals",
-                        "x-ui-after": "displayLines"
+                        "x-ui-after": "displayLines",
+                        "x-ui-label": "Color"
                       },
                       "lineWidth": {
                         "type": "number",
                         "x-ui-section": "Line Visuals",
-                        "x-ui-after": "lineColor"
+                        "x-ui-after": "lineColor",
+                        "x-ui-label": "Width"
                       },
                       "lineIcon": {
                         "x-ui-section": "Line Visuals",
-                        "x-ui-after": "lineWidth"
+                        "x-ui-after": "lineWidth",
+                        "x-ui-label": "Icon"
                       },
                       "linePatternType": {
                         "type": "string",
                         "enum": ["Solid", "ShortDash", "LongDash"],
                         "x-ui-section": "Line Visuals",
-                        "x-ui-after": "lineIcon"
+                        "x-ui-after": "lineIcon",
+                        "x-ui-label": "Type"
                       },
                       "displayPoints": {
                         "type": "number",
                         "enum": [0, 1],
                         "x-ui-widget": "checkbox",
-                        "x-ui-section": "Point Visuals"
+                        "x-ui-section": "Point Visuals",
+                        "x-ui-label": "Show Points"
                       },
                       "pointColor": {
                         "type": "string",
                         "x-format": "color",
                         "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
                         "x-ui-section": "Point Visuals",
-                        "x-ui-after": "displayPoints"
+                        "x-ui-after": "displayPoints",
+                        "x-ui-label": "Color"
                       },
                       "pointSize": {
                         "type": "number",
                         "x-ui-section": "Point Visuals",
-                        "x-ui-after": "pointColor"
+                        "x-ui-after": "pointColor",
+                        "x-ui-label": "Size"
                       },
                       "pointSpriteName": {
                         "type": "string",
                         "enum": ["None", "Anchor", "Angling", "Aquaculturealgea", "Aquaculturefish", "Aquacultureshellfish", "Bathing", "City", "Directionality", "Dot", "Dredging", "Info", "Lighthouse", "Lightning", "Oilbarrel", "Oilrig", "Oilrigclosed", "Port2", "Ship", "Socket", "Surfing", "Transformer", "Walking", "Wreck", "Borehole", "Desalinationplant", "Dischargepoint", "Factory", "Radiation", "Treatmentplant"],
                         "x-ui-section": "Point Visuals",
-                        "x-ui-after": "pointSize"
+                        "x-ui-after": "pointSize",
+                        "x-ui-label": "Sprite Name"
                       },
                       "description": {
                         "type": ["string", "null"],
@@ -1920,7 +2106,8 @@
                       "investmentCost": {
                         "type": "number",
                         "x-ui-section": "Additional Information",
-                        "x-ui-after": "capacity"
+                        "x-ui-after": "capacity",
+                        "x-ui-label": "Cost"
                       },
                       "availability": {
                         "type": "integer",
@@ -1930,7 +2117,8 @@
                       "media": {
                         "type": ["string", "null"],
                         "x-ui-section": "Additional Information",
-                        "x-ui-after": "availability"
+                        "x-ui-after": "availability",
+                        "x-ui-label": "Media Link"
                       },
                       "countryCode": {
                         "type": ["string", "null"],
@@ -1968,7 +2156,8 @@
                 },
                 "x-overridable-forced": true,
                 "x-ui-section": "Editing Types",
-                "x-ui-after": "layer_property_as_type"
+                "x-ui-after": "layer_property_as_type",
+                "x-ui-item-label": "displayName"
               },
               "layer_info_properties": {
                 "type": ["array", "null"],
@@ -1976,7 +2165,9 @@
                   "type": "object",
                   "properties": {
                     "property_name": {
-                      "type": "string"
+                      "type": "string",
+                      "x-ui-label": "Name",
+                      "x-ui-first": true
                     },
                     "enabled": {
                       "type": "number",
@@ -2009,7 +2200,8 @@
                     "content_validation": {
                       "type": "number",
                       "enum": [0, 1, 2, 3],
-                      "x-enum-labels": ["None", "ShippingWidth", "NumberCables", "3"]
+                      "x-enum-labels": ["None", "ShippingWidth", "NumberCables", "3"],
+                      "x-ui-label": "Content Type"
                     },
                     "unit": {
                       "type": ["string", "null"]
@@ -2019,7 +2211,8 @@
                     },
                     "policy_type": {
                       "type": "string",
-                      "enum": ["None", "energy", "fishing", "shipping", "buffer_zone", "seasonal_closure", "eco_gear", "multi_use_platform"]
+                      "enum": ["energy", "fishing", "shipping", "buffer_zone", "seasonal_closure", "eco_gear", "multi_use_platform"],
+                      "description": "Optional: the policy this layer property belongs to"
                     }
                   },
                   "required": [
@@ -2037,7 +2230,9 @@
                 },
                 "x-overridable": true,
                 "x-ui-section": "Editing Types",
-                "x-ui-after": "layer_type"
+                "x-ui-after": "layer_type",
+                "x-ui-label": "Info Properties",
+                "x-ui-item-label": "property_name"
               },
               "layer_tags": {
                 "type": "array",
@@ -2047,7 +2242,8 @@
                 },
                 "x-overridable-forced": true,
                 "x-ui-section": "Editing Types",
-                "x-ui-after": "layer_info_properties"
+                "x-ui-after": "layer_info_properties",
+                "x-ui-label": "Tags"
               }
             },
             "required": [
@@ -2074,7 +2270,9 @@
               "layer_property_as_type",
               "layer_type"
             ]
-          }
+          },
+          "x-ui-label": "Layers",
+          "x-ui-item-label": "layer_name"
         },
         "expertise_definitions": {
           "type": ["array", "null"],
@@ -2082,7 +2280,8 @@
             "type": "object",
             "properties": {
               "name": {
-                "type": "string"
+                "type": "string",
+                "x-ui-label": "Expertise Name"
               },
               "visible_layers": {
                 "type": "array",
@@ -2099,7 +2298,9 @@
                 }
               }
             }
-          }
+          },
+          "x-ui-label": "Expertise",
+          "x-ui-item-label": "name"
         },
         "objectives": {
           "type": "array",
@@ -2125,7 +2326,8 @@
               "description",
               "deadline"
             ]
-          }
+          },
+          "x-ui-item-label": "country_id"
         },
         "edition_name": {
           "type": "string"
@@ -2143,10 +2345,15 @@
           "x-options-file": "regions.txt"
         },
         "start": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 2000,
+          "maximum": 2080
         },
         "end": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 2000,
+          "maximum": 2100,
+          "x-ui-after": "start"
         },
         "era_total_months": {
           "type": "integer",
@@ -2161,29 +2368,35 @@
         },
         "countries": {
           "type": "string",
-          "x-reference": "layer"
+          "x-reference": "layer",
+          "x-ui-label": "Country layer"
         },
         "minzoom": {
           "type": "integer"
         },
         "maxzoom": {
-          "type": "integer"
+          "type": "integer",
+          "x-ui-after": "minzoom"
         },
         "user_admin_name": {
-          "type": "string"
+          "type": "string",
+          "x-ui-label": "Admin name"
         },
         "user_region_manager_name": {
-          "type": "string"
+          "type": "string",
+          "x-ui-label": "Region manager name"
         },
         "user_admin_color": {
           "type": "string",
           "x-format": "color",
-          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+          "x-ui-label": "Admin colour"
         },
         "user_region_manager_color": {
           "type": "string",
           "x-format": "color",
-          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+          "x-ui-label": "Region manager colour"
         },
         "team_info_base_url": {
           "type": "string",
@@ -2198,12 +2411,14 @@
           "type": "string",
           "description": "Base URL (web address) used to generate all more-info links under layers and their types",
           "pattern": "^https?://\\S+$",
-          "x-format": "url"
+          "x-format": "url",
+          "x-ui-label": "Base URL for the Wiki"
         },
         "windfarm_data_api_url": {
           "type": ["string", "null"],
           "pattern": "^https?://\\S+$",
-          "x-format": "url"
+          "x-format": "url",
+          "x-ui-label": "Windfarm API URL"
         },
         "projection": {
           "type": "string"

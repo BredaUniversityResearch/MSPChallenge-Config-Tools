@@ -40,7 +40,7 @@ class ConfigFixturesTest extends ConfigCommandTestCase
         file_put_contents($this->dir . '/' . $id . '.json', self::realConfigFiles()[$id] . ' ');
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessageIsOrContains("$id.json is not the file of revision d85c2cc (checksum mismatch)");
+        $this->expectExceptionMessageIsOrContains("$id.json is not the file of revision e17080a (checksum mismatch)");
         ConfigFixtures::fromDirectory($this->dir);
     }
 
