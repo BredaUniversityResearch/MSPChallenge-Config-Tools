@@ -29,4 +29,5 @@ jobs:
           key: tests-${{ hashFiles('composer.lock', 'composer.json', 'tests/ConfigFixtures.php') }}
       - run: composer install --no-interaction --no-progress --prefer-dist
       - run: php bin/build-config-tools --check
-      - run: vendor/bin/phpunit
+      # parallel (paratest) like locally; run-tests.sh also fetches the original configs once before the processes start
+      - run: bash run-tests.sh
