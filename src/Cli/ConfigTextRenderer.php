@@ -348,9 +348,6 @@ final class ConfigTextRenderer
     /**
      * @param array<string, mixed> $data
      */
-    /**
-     * @param array<string, mixed> $data
-     */
     private function overrides(SymfonyStyle $io, array $data): void
     {
         $fields = self::arr($data, 'fields');
