@@ -2154,6 +2154,7 @@
                     ]
                   }
                 },
+                "x-as-whole": true,
                 "x-overridable-forced": true,
                 "x-ui-section": "Editing Types",
                 "x-ui-after": "layer_property_as_type",

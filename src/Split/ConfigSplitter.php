@@ -109,7 +109,7 @@ final class ConfigSplitter
     private array $layersOf = [];
     /** @var string[] */
     private array $warnings = [];
-    /** @var string the path of the layer that is being split: its layer_type is not split field by field */
+    /** @var string the path of the layer that is being split: its values that the schema marks x-as-whole (layer_type) are not split field by field */
     private string $layerPath = '';
 
     /**
@@ -117,7 +117,8 @@ final class ConfigSplitter
      */
     public function __construct(
         private readonly GenericNameRegistry $names,
-        private readonly array $regionOnlySections = self::REGION_DATAMODEL_KEYS
+        private readonly array $regionOnlySections = self::REGION_DATAMODEL_KEYS,
+        private readonly ?WholeValueSchema $wholeValues = null
     ) {
     }
 
@@ -824,8 +825,8 @@ final class ConfigSplitter
                 $children[$id] = $props[$id][$key];
             }
             $childPath = $path . '.' . $key;
-            [$has, $child, $childPatches] = $key === 'layer_type' && $path === $this->layerPath
-                ? $this->splitLayerTypes($children, $minSupport, $childPath)
+            [$has, $child, $childPatches] = $path === $this->layerPath && $this->isWhole($key)
+                ? $this->splitWholeValue($children, $minSupport, $childPath)
                 : $this->splitValue($children, $minSupport, $childPath);
             if ($has) {
                 $generic->{$key} = $child;
@@ -842,21 +843,40 @@ final class ConfigSplitter
     }
 
     /**
-     * The layer_type of one layer. The keys are indexes: their order and meaning matter, and the same index is another
-     * type in another region, so the fields of a type are not voted one by one (that mixes types: the name of one with
-     * the colour of another). A type that every config has is split as a whole, see splitLayerType().
+     * Whether the value under this key of the layer is a unit the schema marks "x-as-whole" (layer_type).
+     *
+     * @throws \JsonException
+     */
+    private function isWhole(string $key): bool
+    {
+        return ($this->wholeValues ?? WholeValueSchema::bundled())->isWhole(['datamodel', 'meta', '*', $key]);
+    }
+
+    /**
+     * The layer_type of one layer, a value the schema marks as a unit. The keys are indexes: their order and meaning
+     * matter, and the same index is another type in another region, so neither the fields of a type nor the types
+     * are voted one by one (that mixes types: the name of one with the colour of another, or index 0 of one region with
+     * index 1 of another). The whole layer_type that most configs have is chosen, a tie goes to the first config. An
+     * index that every config has is then split as a whole, see splitWholeEntry().
      *
      * @param array<string, mixed> $types config id => layer_type
      * @return array{0: bool, 1: mixed, 2: array<string, mixed>}
      * @throws \JsonException
      */
-    private function splitLayerTypes(array $types, int $minSupport, string $path): array
+    private function splitWholeValue(array $types, int $minSupport, string $path): array
     {
         foreach ($types as $type) {
             if (!$type instanceof \stdClass || ConfigValues::props($type) === []) {
                 return $this->splitValue($types, $minSupport, $path);
             }
         }
+        // the whole value of one config is chosen: the most common one, a tie goes to the first config (input order).
+        // Choosing per index would mix the types of different regions (index 0 of one, index 1 of another).
+        $byWhole = [];
+        foreach ($types as $id => $type) {
+            $byWhole[ConfigValues::canonical($type)][] = $id;
+        }
+        $chosenId = $this->mostCommon($byWhole)[0];
         $ids = array_keys($types);
         $props = [];
         $union = [];
@@ -882,7 +902,7 @@ final class ConfigSplitter
             foreach ($ids as $id) {
                 $entries[$id] = $props[$id][$index];
             }
-            [$has, $entry, $entryPatches] = $this->splitLayerType($entries, $minSupport, $path . '.' . $index);
+            [$has, $entry, $entryPatches] = $this->splitWholeEntry($entries, $chosenId, $minSupport, $path . '.' . $index);
             if ($has) {
                 $generic->{$index} = $entry;
             }
@@ -898,32 +918,24 @@ final class ConfigSplitter
     }
 
     /**
-     * One type (one index) that every config has. The generic type is a real type of one config: the name (displayName)
-     * that most configs give it is chosen first, then the most common whole type among the configs with that name.
-     * A tie goes to the first config (input order). A field is generic when every config has it and it is a plain
-     * value (an object or a list is generic only when all configs have the same). A region carries the fields that
-     * are not generic, or differ from the generic type.
+     * One entry (one index) of a whole value that every config has. The generic entry is the one of the config whose
+     * whole value was chosen. A field is generic when every config has it and it is a plain value (an object or a
+     * list is generic only when all configs have the same). A region carries the fields that are not generic, or
+     * differ from the generic entry.
      *
-     * @param array<string, mixed> $entries config id => type
+     * @param array<string, mixed> $entries config id => entry
+     * @param string|int $chosenId the config whose entry the generic one is
      * @return array{0: bool, 1: mixed, 2: array<string, mixed>}
      * @throws \JsonException
      */
-    private function splitLayerType(array $entries, int $minSupport, string $path): array
+    private function splitWholeEntry(array $entries, string|int $chosenId, int $minSupport, string $path): array
     {
         foreach ($entries as $entry) {
             if (!$entry instanceof \stdClass || ConfigValues::props($entry) === []) {
                 return $this->splitValue($entries, $minSupport, $path);
             }
         }
-        $byName = [];
-        foreach ($entries as $id => $entry) {
-            $byName[ConfigValues::canonical($entry->displayName ?? null)][] = $id;
-        }
-        $byEntry = [];
-        foreach ($this->mostCommon($byName) as $id) {
-            $byEntry[ConfigValues::canonical($entries[$id])][] = $id;
-        }
-        $chosen = $entries[$this->mostCommon($byEntry)[0]];
+        $chosen = $entries[$chosenId];
 
         $generic = new \stdClass();
         foreach (ConfigValues::props($chosen) as $field => $value) {

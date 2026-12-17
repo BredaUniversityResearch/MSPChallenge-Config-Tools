@@ -7,6 +7,7 @@ use MspChallenge\ConfigTools\Merge\RegionConfigMerger;
 use MspChallenge\ConfigTools\Split\ConfigSplitter;
 use MspChallenge\ConfigTools\Split\ConfigValues;
 use MspChallenge\ConfigTools\Split\GenericNameRegistry;
+use MspChallenge\ConfigTools\Split\WholeValueSchema;
 
 class ConfigSplitterTest extends ConfigTestCase
 {
@@ -477,13 +478,13 @@ class ConfigSplitterTest extends ConfigTestCase
         ]);
     }
 
-    public function testLayerTypeIsAWholeTypeOfOneConfigChosenByTheMostCommonName(): void
+    public function testLayerTypeIsTheWholeLayerTypeOfOneConfigChosenByTheMostCommonOne(): void
     {
         $configs = [];
         foreach (
             [
-                'a' => ['Pink', '#E252BBFF'], 'b' => ['Pink', '#E252BBFF'], 'c' => ['Green', '#111111FF'],
-                'd' => ['Green', '#222222FF'], 'e' => ['Green', '#222222FF'],
+                'a' => ['Pink', '#E252BBFF'], 'b' => ['Green', '#222222FF'], 'c' => ['Green', '#222222FF'],
+                'd' => ['Green', '#111111FF'],
             ] as $id => [$name, $color]
         ) {
             $layer = self::layerWithType(strtoupper($id) . '_Wind', $name, $color);
@@ -493,8 +494,7 @@ class ConfigSplitterTest extends ConfigTestCase
         [$result] = self::split($configs);
 
         $type = $result->generic->datamodel->meta[0]->layer_type->{'0'};
-        $this->assertSame('Green', $type->displayName, 'the name most configs give the type');
-        $this->assertSame('#222222FF', $type->polygonColor, 'the colour of the most common whole type with that name');
+        $this->assertSame(['Green', '#222222FF'], [$type->displayName, $type->polygonColor], 'the most common whole one');
         $patch = static function (string $id) use ($result) {
             $layer = $result->regions["$id/$id"]->datamodel->meta[0];
             return ConfigValues::has($layer, 'layer_type') ? $layer->layer_type->{'0'} : null;
@@ -503,11 +503,32 @@ class ConfigSplitterTest extends ConfigTestCase
             ['displayName' => 'Pink', 'polygonColor' => '#E252BBFF'],
             get_object_vars($patch('a'))
         );
-        $this->assertSame(['polygonColor' => '#111111FF'], get_object_vars($patch('c')));
-        $this->assertNull($patch('d'));
+        $this->assertSame(['polygonColor' => '#111111FF'], get_object_vars($patch('d')));
+        $this->assertNull($patch('b'));
+        $this->assertNull($patch('c'));
         foreach ($configs as $id => $original) {
             $this->assertSame([], self::differencesToOriginal($result->generic, $result->regions[$id], $original), $id);
         }
+    }
+
+    public function testTheIndexesOfALayerTypeAreNotMixedBetweenConfigs(): void
+    {
+        $types = static fn(string $zero, string $one) => ConfigFactory::json(json_encode([
+            '0' => ['displayName' => $zero, 'approval' => 'EEZ', 'value' => 0, 'polygonColor' => '#111111FF'],
+            '1' => ['displayName' => $one, 'approval' => 'EEZ', 'value' => 1, 'polygonColor' => '#222222FF'],
+        ], JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR)); // the keys "0" and "1" would be encoded as a list
+        $configs = [];
+        foreach (['a' => ['A0', 'A1'], 'b' => ['A0', 'B1'], 'c' => ['C0', 'B1']] as $id => [$zero, $one]) {
+            $configs["$id/$id"] = ConfigFactory::config([
+                ConfigFactory::layer(strtoupper($id) . '_Wind', 'Wind Farms', ['layer_type' => $types($zero, $one)]),
+            ]);
+        }
+
+        [$result] = self::split($configs);
+
+        $generic = $result->generic->datamodel->meta[0]->layer_type;
+        // per index A0 and B1 are the most common (a mix no config has); the whole layer_type is one config's: the first
+        $this->assertSame(['A0', 'A1'], [$generic->{'0'}->displayName, $generic->{'1'}->displayName]);
     }
 
     public function testLayerTypeTieOnTheNameGoesToTheFirstConfigAsAWholeType(): void
@@ -523,6 +544,23 @@ class ConfigSplitterTest extends ConfigTestCase
             ['displayName' => 'Pink', 'polygonColor' => '#222222FF'],
             get_object_vars($result->regions['b/b']->datamodel->meta[0]->layer_type->{'0'})
         );
+    }
+
+    public function testWhatTheSchemaMarksAsWholeDecidesWhetherATypeIsSplitAsAWhole(): void
+    {
+        $configs = [];
+        foreach (['a' => ['Green', '#111111FF'], 'b' => ['Pink', '#222222FF'], 'c' => ['Pink', '#111111FF']] as $id => [$name, $color]) {
+            $configs["$id/$id"] = ConfigFactory::config([self::layerWithType(strtoupper($id) . '_Wind', $name, $color)]);
+        }
+        $registry = new GenericNameRegistry();
+        $registry->register($configs);
+
+        $whole = new ConfigSplitter($registry)->split($configs)->generic->datamodel->meta[0]->layer_type->{'0'};
+        $this->assertSame(['Green', '#111111FF'], [$whole->displayName, $whole->polygonColor], 'the schema of the tools marks it');
+
+        $fields = new ConfigSplitter($registry, ConfigSplitter::REGION_DATAMODEL_KEYS, WholeValueSchema::none())
+            ->split($configs)->generic->datamodel->meta[0]->layer_type->{'0'};
+        $this->assertSame(['Pink', '#111111FF'], [$fields->displayName, $fields->polygonColor], 'no mark: field by field');
     }
 
     public function testLayerTypeFieldsThatNotEveryConfigHasStayInTheRegion(): void
